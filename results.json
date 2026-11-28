@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28 16:24",
+ "generated_utc": "2026-11-28 22:35",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -2910,8 +2910,8 @@
    "label": "3R target \u00b7 stop@gap edge",
    "n": 246,
    "win_rate": 24.4,
-   "avg_r": -0.156,
-   "total_r": -38.45,
+   "avg_r": -0.157,
+   "total_r": -38.52,
    "pf": 0.82,
    "per_market": {
     "NQ": {
@@ -2924,11 +2924,11 @@
     },
     "ES": {
      "n": 87,
-     "avg_r": -0.129
+     "avg_r": -0.13
     }
    },
    "is_avg_r": -0.125,
-   "oos_avg_r": -0.227,
+   "oos_avg_r": -0.228,
    "robust": false
   },
   {
@@ -11766,11 +11766,11 @@
      "target": 7848.75,
      "risk_pts": 4.75,
      "outcome": "time",
-     "exit": 7850.5,
-     "pts": 7.75,
-     "r": 1.63,
-     "r_net": 1.589,
-     "dollars": 377.5
+     "exit": 7850.75,
+     "pts": 7.5,
+     "r": 1.58,
+     "r_net": 1.537,
+     "dollars": 365.0
     },
     {
      "market": "ES",
@@ -12126,11 +12126,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.5,
-     "pts": 15.25,
-     "r": 0.87,
-     "r_net": 0.86,
-     "dollars": 752.5
+     "exit": 7718.0,
+     "pts": 14.75,
+     "r": 0.84,
+     "r_net": 0.831,
+     "dollars": 727.5
     },
     {
      "market": "ES",
