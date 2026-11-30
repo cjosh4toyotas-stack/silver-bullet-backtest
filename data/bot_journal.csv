@@ -103,3 +103,5 @@ date,proxy,market,window,bias,qty,entry,stop,target,exit,outcome,pts,r,dollars
 2026-11-27,SPY,ES,Late-morning 11a-12p,bear,,724.63,726.63,719.63,,signal,,,
 2026-11-27,SPY,ES,Late-morning 11a-12p,bear,250,725.71,,,726.67,stop,-0.96,-0.48,-241.1
 2026-11-27,SPY,ES,Midday 12-1p,bear,,726.31,726.37,726.19,,skip-against-trend,,,
+2026-11-30,QQQ,NQ,Midday 12-1p,bear,,658.33,659.52,657.14,,signal,,,
+2026-11-30,QQQ,NQ,Midday 12-1p,bear,420,659.02,,,659.53,stop,-0.51,-0.43,-213.0
