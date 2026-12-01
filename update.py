@@ -367,6 +367,11 @@ def run_backtest(bars, contract, market="NQ", variant=None, windows=None):
                     hit_stop, hit_tgt = b["l"] <= stop, b["h"] >= tgt
                 else:
                     hit_stop, hit_tgt = b["h"] >= stop, b["l"] <= tgt
+                # 2026-12-01: the fill bar can stop us out but cannot be
+                # credited with the target - the order of events inside a
+                # 5-min bar is unknown and claiming it inflated ES by 28R
+                if j == fill_i:
+                    hit_tgt = False
                 if hit_stop:
                     outcome, exit_px, exit_i = ("breakeven" if be_armed and
                         abs(stop - entry) < tick / 2 else "stop"), stop, j
