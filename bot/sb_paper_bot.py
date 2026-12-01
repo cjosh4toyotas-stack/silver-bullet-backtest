@@ -2,6 +2,23 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.10 (2026-12-01): TREND FILTER OFF + LEG AUTO-BENCH. The v4.8 trend
+filter was justified only on the ES futures engine; replayed over the 28
+live IBKR SPY trades (9/22-12/1) it removes 3 of the 6 winners (9/25, 9/28,
+11/4 pre-market, +3R each) and keeps most losers: 12 trades -5.4R kept vs
+-6.3R unfiltered. The 0.08% stop floor alone turns the same 28 trades into
+14 trades +3.6R, so the floor stays and does the work; TREND_FILTER=False
+(code kept). Second change: every leg now judges itself on its own live
+record, no human or Claude needed. Once a proxy/window pair has 10 closed
+live trades, if the last 10 sum to <= -4R and the latest of them is less
+than 30 days old, the leg is BENCHED: setups are still detected and
+journaled as "skip-leg-benched" but no order is placed. After 30 quiet
+days the leg gets a fresh try (at half risk via earn-your-size); if it
+keeps losing it benches itself again after the next 10. Applies to the
+QQQ/NQ Midday leg too (live -3.7R over 7 trades vs the NQ engine's 71%:
+it earns its place or sits). Breakers, DU-only lock and every leg's rules
+untouched.
+
 v4.9 (2026-12-01): MIN STOP 0.03% -> 0.08%. Audit of the engine benchmark
 found it was crediting "target" on the same 5-min bar the entry filled
 (order of events inside the bar unknown; 12 such wins = 28R of the ES
@@ -159,7 +176,7 @@ import csv
 import os
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 try:
@@ -205,8 +222,8 @@ MAX_POSITION_VALUE = 2_000_000.0  # sanity cap on notional per trade
 # +39.6 at 0.03%, better on both halves of a Jun-Aug / Sep-Oct split. Trades
 # in the 0.03-0.05% band hit the $2M notional cap and risk ~$600-1,000
 # instead of a full $1,000 - accepted; R stays honest, dollars run a bit light.
-MIN_STOP_FRAC = 0.0008            # skip setups with stops tighter than 0.03%
-                                  # of price (inside spread noise)
+MIN_STOP_FRAC = 0.0008            # v4.9: skip setups with stops tighter than
+                                  # 0.08% of price (inside spread noise)
 # v4.3: shade the entry limit 2 cents past the FVG edge. Fill study on 71
 # days of SPY/QQQ 5-min bars: fills 61%->66%, total R +22.6->+29.7, and the
 # improvement held on both halves of a Jun-Aug / Sep-Oct split. Fixes the
@@ -513,10 +530,44 @@ def window_live_r(sym, wname):
     return n, tot
 
 
+BENCH_TRADES = 10      # v4.10: judge a leg on its last 10 closed live trades
+BENCH_R = -4.0         # ... bench it when they sum to <= -4R
+BENCH_DAYS = 30        # ... and let it try again after 30 quiet days
+
+
+def window_bench(sym, wname, today):
+    """v4.10: (benched?, n_recent, r_recent, last_date) for a proxy/window
+    pair from the merged journal. Benched when the last BENCH_TRADES closed
+    trades sum to <= BENCH_R and the latest of them is < BENCH_DAYS old."""
+    closed = []
+    for r in journal_rows():
+        o = str(r.get("outcome") or "")
+        if (r.get("proxy") == sym and r.get("window") == wname
+                and o not in ("", "signal", "halted") and not o.startswith("skip")
+                and str(r.get("dollars") or "") != ""):
+            try:
+                closed.append((str(r.get("date") or ""), float(r.get("r") or 0)))
+            except ValueError:
+                pass
+    closed.sort(key=lambda x: x[0])
+    recent = closed[-BENCH_TRADES:]
+    if len(recent) < BENCH_TRADES:
+        return False, len(recent), sum(x[1] for x in recent), (recent[-1][0] if recent else "")
+    r_recent = sum(x[1] for x in recent)
+    last = recent[-1][0]
+    try:
+        age = (today - date.fromisoformat(last)).days
+    except ValueError:
+        age = 0
+    benched = r_recent <= BENCH_R and age < BENCH_DAYS
+    return benched, len(recent), r_recent, last
+
+
 RTH_FILTER_FROM_WMIN = 540   # v4.5: windows opening at/after 9:00 ET use
                              # 9:30-16:00 bars only (London & pre-market keep
                              # extended-hours bars - they need them)
-TREND_FILTER = True     # v4.8: trade only with the 50-bar EMA (5-min closes)
+TREND_FILTER = False    # v4.8 filter, OFF since v4.10 (live replay: it
+                        # removed 3 of 6 winners); True re-enables it
 TREND_EMA_N = 50
 TREND_EXEMPT_SYMS = {"QQQ"}   # NQ/QQQ Midday leg keeps its own record
 
@@ -1229,6 +1280,19 @@ def main():
                 if not setup:
                     continue
                 done[key] = True
+                # v4.10: a leg that is losing on its own live record sits out
+                benched, n_b, r_b, last_b = window_bench(sym, wname, today)
+                if benched:
+                    log(f"BENCHED {sym} {wname}: last {n_b} live trades {r_b:+.2f}R "
+                        f"(latest {last_b}) - no order until {BENCH_DAYS} quiet days")
+                    journal_row({
+                        "date": str(today), "proxy": sym, "market": PROXY_OF[sym],
+                        "window": wname, "bias": setup["bias"], "qty": "",
+                        "entry": setup["entry"], "stop": setup["stop"],
+                        "target": setup["target"], "exit": "",
+                        "outcome": "skip-leg-benched", "pts": "", "r": "",
+                        "dollars": ""})
+                    continue
                 # v4.8: trend filter - direction must agree with the 50-bar EMA
                 if TREND_FILTER and sym not in TREND_EXEMPT_SYMS:
                     ema = ema_last(all_bars)
