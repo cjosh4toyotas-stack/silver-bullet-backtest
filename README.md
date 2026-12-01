@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-01 04:10 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 33427 bars, 2026-06-08 → 2026-11-30; CL: 33249 bars, 2026-06-09 → 2026-11-30; ES: 33154 bars, 2026-06-09 → 2026-11-30
+**Last updated:** 2026-12-01 23:04 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 33641 bars, 2026-06-08 → 2026-12-01; CL: 33464 bars, 2026-06-09 → 2026-12-01; ES: 33368 bars, 2026-06-09 → 2026-12-01
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -33,8 +33,8 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 | Market | Trades | Win % | Avg R | Total R | Profit factor (R) | Net $ (1 contract) |
 |---|---|---|---|---|---|---|
 | NQ | 44 | 27.3% | -0.27 | -11.91 | 0.62 | −$5,985 |
-| CL | 10 | 40.0% | 0.2 | 2.0 | 1.33 | +$20 |
-| ES | 57 | 33.3% | -0.09 | -4.93 | 0.87 | −$908 |
+| CL | 10 | 20.0% | -0.4 | -4.0 | 0.5 | −$370 |
+| ES | 57 | 29.8% | -0.19 | -10.93 | 0.72 | −$1,582 |
 
 ## Old vs New — the retro comparison
 
@@ -42,8 +42,8 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
-| OLD — base spec · all markets · all windows | 111 | 31.5% | -0.188 | -20.81 | 0.74 | -0.208 → -0.142 |
-| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 87 | 52.9% | 0.131 | 11.36 | 1.28 | 0.271 → -0.182 |
+| OLD — base spec · all markets · all windows | 111 | 27.9% | -0.296 | -32.81 | 0.61 | -0.324 → -0.23 |
+| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 88 | 45.5% | -0.03 | -2.66 | 0.95 | 0.135 → -0.404 |
 
 ## System Lab — which variant is most profitable?
 
@@ -51,17 +51,17 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 
 | Rank | Variant | Trades | Win % | Avg R | Total R | PF | NQ avg R | ES avg R | CL avg R | IS → OOS | Robust |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2R · breakeven stop after +1R | 111 | 27.9% | -0.093 | -10.36 | 0.84 | -0.245 (44) | -0.037 (57) | 0.254 (10) | -0.09 → -0.101 | — |
-| 2 | 1R target · stop@sweep | 111 | 45.0% | -0.159 | -17.62 | 0.73 | -0.313 (44) | -0.077 (57) | 0.054 (10) | -0.125 → -0.231 | — |
-| 3 | 2R target · stop@sweep (base) | 111 | 31.5% | -0.188 | -20.81 | 0.74 | -0.315 (44) | -0.132 (57) | 0.054 (10) | -0.196 → -0.168 | — |
-| 4 | 2R · no time exit (hold 6.5h) | 111 | 27.0% | -0.237 | -26.27 | 0.69 | -0.362 (44) | -0.191 (57) | 0.054 (10) | -0.227 → -0.258 | — |
-| 5 | 1.5R target · stop@sweep | 111 | 34.2% | -0.255 | -28.31 | 0.63 | -0.36 (44) | -0.193 (57) | -0.146 (10) | -0.302 → -0.154 | — |
-| 6 | 3R target · stop@gap edge | 248 | 25.0% | -0.133 | -32.91 | 0.84 | -0.209 (89) | -0.095 (88) | -0.084 (71) | -0.131 → -0.136 | — |
-| 7 | FADE the setup (take opposite side) | 111 | 27.0% | -0.366 | -40.61 | 0.52 | -0.265 (44) | -0.359 (57) | -0.846 (10) | -0.409 → -0.271 | — |
-| 8 | 3R target · stop@sweep | 111 | 22.5% | -0.377 | -41.82 | 0.53 | -0.438 (44) | -0.265 (57) | -0.746 (10) | -0.245 → -0.663 | — |
-| 9 | 1.5R target · stop@gap edge | 248 | 36.3% | -0.215 | -53.33 | 0.7 | -0.265 (89) | -0.23 (88) | -0.133 (71) | -0.223 → -0.196 | — |
-| 10 | 2R target · stop@gap edge | 248 | 29.0% | -0.251 | -62.33 | 0.69 | -0.366 (89) | -0.191 (88) | -0.183 (71) | -0.27 → -0.21 | — |
-| 11 | 1R target · stop@gap edge | 248 | 40.7% | -0.308 | -76.33 | 0.55 | -0.411 (89) | -0.248 (88) | -0.253 (71) | -0.31 → -0.302 | — |
+| 1 | 2R · breakeven stop after +1R | 111 | 23.4% | -0.183 | -20.36 | 0.69 | -0.245 (44) | -0.143 (57) | -0.146 (10) | -0.169 → -0.215 | — |
+| 2 | 2R target · stop@sweep (base) | 111 | 27.9% | -0.296 | -32.81 | 0.61 | -0.315 (44) | -0.237 (57) | -0.546 (10) | -0.315 → -0.254 | — |
+| 3 | 2R · no time exit (hold 6.5h) | 111 | 23.4% | -0.345 | -38.27 | 0.57 | -0.362 (44) | -0.296 (57) | -0.546 (10) | -0.345 → -0.343 | — |
+| 4 | 1R target · stop@sweep | 111 | 35.1% | -0.357 | -39.62 | 0.48 | -0.404 (44) | -0.253 (57) | -0.746 (10) | -0.336 → -0.403 | — |
+| 5 | FADE the setup (take opposite side) | 111 | 27.0% | -0.366 | -40.61 | 0.52 | -0.265 (44) | -0.359 (57) | -0.846 (10) | -0.409 → -0.271 | — |
+| 6 | 1.5R target · stop@sweep | 111 | 28.8% | -0.39 | -43.31 | 0.48 | -0.417 (44) | -0.325 (57) | -0.646 (10) | -0.4 → -0.368 | — |
+| 7 | 3R target · stop@sweep | 111 | 21.6% | -0.413 | -45.82 | 0.49 | -0.438 (44) | -0.335 (57) | -0.746 (10) | -0.297 → -0.663 | — |
+| 8 | 3R target · stop@gap edge | 249 | 18.5% | -0.394 | -98.06 | 0.57 | -0.478 (89) | -0.322 (88) | -0.377 (72) | -0.368 → -0.452 | — |
+| 9 | 1.5R target · stop@gap edge | 249 | 25.3% | -0.49 | -121.98 | 0.42 | -0.602 (89) | -0.486 (88) | -0.356 (72) | -0.474 → -0.526 | — |
+| 10 | 2R target · stop@gap edge | 249 | 20.9% | -0.496 | -123.48 | 0.45 | -0.602 (89) | -0.395 (88) | -0.488 (72) | -0.517 → -0.447 | — |
+| 11 | 1R target · stop@gap edge | 249 | 26.9% | -0.584 | -145.48 | 0.3 | -0.703 (89) | -0.543 (88) | -0.488 (72) | -0.569 → -0.618 | — |
 
 ## Oil Lab — a Silver Bullet restructured for CL
 
@@ -71,13 +71,13 @@ Crude oil's liquidity clock differs from equity indices, so the same sweep→FVG
 |---|---|---|---|---|---|---|---|---|
 | 1 | EIA 10:30-11:30a · 1R | 3 | 100.0% | 0.927 | 2.78 | ∞ | 0.935 → 0.909 | — |
 | 2 | EIA 10:30-11:30a · 2R | 3 | 66.7% | 0.927 | 2.78 | 3.55 | 1.935 → -1.091 | — |
-| 3 | Pre-settle 1:30-2:30p · 1R | 5 | 60.0% | 0.099 | 0.5 | 1.22 | -0.444 → 0.913 | — |
+| 3 | Pre-settle 1:30-2:30p · 1R | 5 | 40.0% | -0.301 | -1.5 | 0.54 | -0.444 → -0.087 | — |
 | 4 | Midday 12-1p · 1R | 3 | 33.3% | -0.514 | -1.54 | 0.37 | -1.225 → 0.909 | — |
-| 5 | Brent/London 3-4a · 1R | 3 | 33.3% | -0.54 | -1.62 | 0.37 | -0.281 → -1.059 | — |
-| 6 | NYMEX open 9-10a · 1R | 2 | 0.0% | -1.083 | -2.17 | 0.0 | -1.083 → -1.083 | — |
-| 7 | NYMEX open 9-10a · 2R | 2 | 0.0% | -1.083 | -2.17 | 0.0 | -1.083 → -1.083 | — |
-| 8 | Pre-settle 1:30-2:30p · 2R | 5 | 20.0% | -0.501 | -2.5 | 0.43 | -1.11 → 0.413 | — |
-| 9 | Midday 12-1p · 2R | 3 | 0.0% | -1.18 | -3.54 | 0.0 | -1.225 → -1.091 | — |
+| 5 | NYMEX open 9-10a · 1R | 2 | 0.0% | -1.083 | -2.17 | 0.0 | -1.083 → -1.083 | — |
+| 6 | NYMEX open 9-10a · 2R | 2 | 0.0% | -1.083 | -2.17 | 0.0 | -1.083 → -1.083 | — |
+| 7 | Pre-settle 1:30-2:30p · 2R | 5 | 20.0% | -0.501 | -2.5 | 0.43 | -1.11 → 0.413 | — |
+| 8 | Midday 12-1p · 2R | 3 | 0.0% | -1.18 | -3.54 | 0.0 | -1.225 → -1.091 | — |
+| 9 | Brent/London 3-4a · 1R | 3 | 0.0% | -1.207 | -3.62 | 0.0 | -1.281 → -1.059 | — |
 | 10 | Brent/London 3-4a · 2R | 3 | 0.0% | -1.207 | -3.62 | 0.0 | -1.281 → -1.059 | — |
 
 ## Walk-Forward Verdict — the honest number
@@ -86,9 +86,9 @@ Simulation of adaptive re-optimization with **zero hindsight**: every 14 days, t
 
 | Trades | Win % | Avg R | **Total R** | PF | At 2× costs | Specs churned |
 |---|---|---|---|---|---|---|
-| 38 | 50.0% | 0.006 | **0.23** | 1.01 | -1.29 | 9 distinct specs |
+| 36 | 27.8% | -0.214 | **-7.71** | 0.63 | -9.16 | 10 distinct specs |
 
-**Reading:** positive walk-forward is a meaningfully stronger signal than any retro number — but with this few periods it is still fragile. Watch whether it persists and whether the picked specs stabilize (low churn) as data accumulates.
+**Reading:** negative or flat walk-forward means the re-optimization process itself has no demonstrated edge — each period's 'best' specs did not stay best. High spec churn reinforces it: a real edge picks the same specs repeatedly; noise picks new ones each time.
 
 ## Recent trades
 
