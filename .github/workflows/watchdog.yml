@@ -1,0 +1,46 @@
+name: Silver Bullet watchdog
+# 2026-12-01: end-of-day self-check so the system needs nobody watching it.
+# bot/watchdog.py reads the day's evidence already in the repo (run-started
+# commits, bot_status.json, bot_journal.csv). Healthy day: the run passes and
+# stays silent. Problem (a block never launched, gateway/login failure, risk
+# halt, rejected order, a stop that lost more than 1.3R): the run FAILS and
+# GitHub emails the repo owner. Two firings because GitHub's cron can be late
+# or skipped; the second one skips itself if the first already ran today.
+
+on:
+  schedule:
+    - cron: "5 22 * * 1-5"    # ~17:05 ET winter / 18:05 ET summer
+    - cron: "20 23 * * 1-5"   # backup firing
+  repository_dispatch:
+    types: [watchdog]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Skip if the watchdog already ran today
+        id: dedupe
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TODAY=$(date -u +%F)
+          N=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow watchdog.yml \
+                --created "$TODAY" --status completed --json databaseId --jq 'length' 2>/dev/null || echo 0)
+          echo "completed watchdog runs today: $N"
+          if [ "${N:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.dedupe.outputs.skip != 'true'
+        with:
+          fetch-depth: 300
+
+      - name: Check the day
+        if: steps.dedupe.outputs.skip != 'true'
+        run: python3 bot/watchdog.py
