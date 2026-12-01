@@ -2,6 +2,18 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.9 (2026-12-01): MIN STOP 0.03% -> 0.08%. Audit of the engine benchmark
+found it was crediting "target" on the same 5-min bar the entry filled
+(order of events inside the bar unknown; 12 such wins = 28R of the ES
+engine's 50R). With that artifact removed, setups whose structural stop is
+tighter than 0.08% of price are the losers: ES Jun-Aug +30.2R -> +38.9R,
+Sep-Nov +4.0R -> +9.7R, Oct-Nov -14.0R -> +1.9R when they are skipped
+(fewer, better trades; win rate 40% -> 54% Jun-Aug). Live confirmation:
+11/23 pre-market long, 0.062% stop, stopped by 7 cents of proxy noise
+minutes before a +3R move. The 10/8 study that lowered the floor to 0.03%
+was done against the inflated benchmark. Refusals journal as
+"skip-stop-too-tight" as before. Trend filter (v4.8) kept.
+
 v4.8 (2026-11-16): TREND FILTER. Only take a setup whose direction agrees
 with the 50-bar EMA of 5-min closes at setup time (long only above it,
 short only below it). Evidence, same playbook replayed on ES futures:
@@ -193,7 +205,7 @@ MAX_POSITION_VALUE = 2_000_000.0  # sanity cap on notional per trade
 # +39.6 at 0.03%, better on both halves of a Jun-Aug / Sep-Oct split. Trades
 # in the 0.03-0.05% band hit the $2M notional cap and risk ~$600-1,000
 # instead of a full $1,000 - accepted; R stays honest, dollars run a bit light.
-MIN_STOP_FRAC = 0.0003            # skip setups with stops tighter than 0.03%
+MIN_STOP_FRAC = 0.0008            # skip setups with stops tighter than 0.03%
                                   # of price (inside spread noise)
 # v4.3: shade the entry limit 2 cents past the FVG edge. Fill study on 71
 # days of SPY/QQQ 5-min bars: fills 61%->66%, total R +22.6->+29.7, and the
