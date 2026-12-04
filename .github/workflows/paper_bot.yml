@@ -148,7 +148,10 @@ jobs:
         if: steps.gate.outputs.skip == 'false'
         continue-on-error: true
         run: |
-          pip install -q ib_async
+          # 2026-12-03: pinned. ib_async 3.0.0 (released 12/2) returns Decimal
+          # prices and crashed the bot mid-window; 2.1.0 is what every live
+          # trade so far ran on. Bump deliberately, never by accident.
+          pip install -q "ib_async==2.1.0"
           if [ "${{ inputs.login_test }}" = "true" ]; then
           python3 - <<'PY'
           import sys, time
