@@ -2,6 +2,29 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.11 (2026-12-04): OVERNIGHT LEG (VOO close->open), a second engine that
+competes with Silver Bullet on the same account. Evidence, 5 years of
+daily SPY from IBKR (Dec 2021-Dec 2026, dividends not counted): holding
+only overnight (buy the close, sell the next open) made +58% with a 16%
+worst drawdown while holding only intraday made +24%; the market's gain
+is paid while it is closed. Sizing the overnight position to volatility
+(15% target, 20-day realized, capped 1.5x) kept the return (+58%) with a
+12.6% drawdown, Sharpe 1.16, +24%/+27% in the two halves; a 200-day
+trend filter HURT it (cuts the best nights) and is not used. The grid of
+targets/caps is smooth, so this is not a tuned number.
+Mechanics: the afternoon run buys VOO at 15:57 ET (market order, RTH),
+notional = $100,000 x exposure where exposure = min(1.5, 0.15 / rv20);
+the next run that is connected in regular hours after 09:30:05 (normally
+the morning block) sells it at market. VOO instead of SPY so the position
+never collides with the SPY/QQQ legs (IBKR nets same-symbol positions):
+flatten_all, the daily cutoff and fill reconciliation ignore VOO, and VOO
+is never in the one-trade-per-symbol check. Own journal
+(data/overnight_journal.csv) and own breaker: no new entry while the last
+28 days of overnight P&L are <= -$6,000 (6% of base), self-clearing.
+STOP_OVERNIGHT file next to this script disables entries. The afternoon
+run now stays alive until 16:00 instead of leaving at 14:30. Silver
+Bullet legs, breakers and the DU-only lock are untouched.
+
 v4.10.1 (2026-12-03): DEPENDENCY CRASH. ib_async 3.0.0 was released on
 12/2 17:26 UTC and the workflow installed whatever was newest; 3.0 returns
 bar prices as decimal.Decimal, so the first window with a sweep crashed in
@@ -258,6 +281,18 @@ CHASE_MAX_STOP_MULT = 1.5   # chased stop distance <= 1.5x the leg's cap
 CHASE_SLIP = 0.03        # marketable limit: this far through last price
 OFFHOURS_EXIT_SLIP = 0.003   # off-hours exits: limit 0.3% through last price
 HALT_FILE = os.path.join(HERE, "sb_halt.txt")
+
+# v4.11 overnight leg (see changelog). Separate symbol, journal, breaker.
+OVERNIGHT = {
+    "on": True, "sym": "VOO", "base": 100_000.0,   # $ notional at 1.0x exposure
+    "target_vol": 0.15, "max_lev": 1.5, "vol_n": 20,
+    "entry": (15, 57, 0), "deadline": (15, 59, 30), "exit": (9, 30, 5),
+    "halt_28d": 6000.0,                            # no entries while 28-day P&L <= -$6,000
+}
+ON_JOURNAL = os.path.join(HERE, "sb_overnight_journal.csv")
+ON_KILL = os.path.join(HERE, "STOP_OVERNIGHT")
+ON_COLS = ["date", "proxy", "window", "qty", "entry", "exit", "outcome",
+           "pts", "dollars", "exposure", "note"]
 
 
 def is_rth(now=None):
@@ -599,6 +634,139 @@ EARN_SIZE_MULT = 0.5   # v4.4: windows with a negative live record trade at
                        # half risk until their cumulative live R is back >= 0
 
 
+def time_of_day(h, m, s=0):
+    return datetime.now(NY).replace(hour=h, minute=m, second=s, microsecond=0).time()
+
+
+def on_journal(row):
+    new = not os.path.exists(ON_JOURNAL)
+    with open(ON_JOURNAL, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=ON_COLS)
+        if new:
+            w.writeheader()
+        w.writerow({k: row.get(k, "") for k in ON_COLS})
+
+
+def on_rows():
+    rows, seen = [], set()
+    repo = os.path.join(os.path.dirname(HERE), "data", "overnight_journal.csv")
+    for p in (ON_JOURNAL, repo):
+        if os.path.exists(p):
+            with open(p) as f:
+                for r in csv.DictReader(f):
+                    key = tuple(sorted(r.items()))
+                    if key not in seen:
+                        seen.add(key); rows.append(r)
+    return rows
+
+
+def on_loss_28d(today):
+    cutoff = str(today - timedelta(days=28))
+    tot = 0.0
+    for r in on_rows():
+        if r.get("outcome") == "overnight" and (r.get("date") or "") >= cutoff:
+            try:
+                tot += float(r.get("dollars") or 0)
+            except ValueError:
+                pass
+    return tot
+
+
+def on_exposure(ib, contract):
+    """exposure = min(max_lev, target_vol / realized 20-day vol of daily
+    closes), plus the vol and last close it was computed from."""
+    raw = ib.reqHistoricalData(
+        contract, endDateTime="", durationStr="3 M", barSizeSetting="1 day",
+        whatToShow="TRADES", useRTH=True, formatDate=2)
+    closes = [float(b.close) for b in raw if b.close is not None]
+    n = OVERNIGHT["vol_n"]
+    if len(closes) < n + 2:
+        return None, None, (closes[-1] if closes else None)
+    rets = [closes[i] / closes[i - 1] - 1 for i in range(1, len(closes))][-n:]
+    mu = sum(rets) / n
+    rv = (sum((x - mu) ** 2 for x in rets) / n) ** 0.5 * (252 ** 0.5)
+    if rv <= 0:
+        return None, rv, closes[-1]
+    return min(OVERNIGHT["max_lev"], OVERNIGHT["target_vol"] / rv), rv, closes[-1]
+
+
+def _wait_fill(ib, trade, secs):
+    for _ in range(secs):
+        ib.sleep(1)
+        if trade.orderStatus.status == "Filled":
+            break
+    return trade.orderStatus.avgFillPrice or None, int(trade.orderStatus.filled or 0)
+
+
+def overnight_step(ib, contract, now, today, block, dry, state):
+    """v4.11. EXIT: any run, regular hours after 09:30:05, VOO position
+    exists -> sell at market, journal the round trip (entry = IBKR avgCost).
+    ENTRY: afternoon run, 15:57-15:59:30, no position -> buy at market,
+    sized by on_exposure(). Both idempotent per day."""
+    sym = OVERNIGHT["sym"]
+    pos = next((p for p in ib.positions()
+                if p.contract.symbol == sym and p.position), None)
+    t = now.time()
+    if (pos and pos.position > 0 and state["exited"] != today
+            and time_of_day(*OVERNIGHT["exit"]) <= t < time_of_day(16, 0)):
+        state["exited"] = today
+        qty = int(abs(pos.position))
+        entry_px = float(pos.avgCost or 0)
+        if dry:
+            log(f"OVERNIGHT dry-run: would SELL {qty} {sym}")
+            return
+        o = MarketOrder("SELL", qty)
+        tr = ib.placeOrder(contract, o)
+        fill, filled = _wait_fill(ib, tr, 90)
+        if not fill or filled < qty:
+            log(f"OVERNIGHT EXIT NOT FILLED ({filled}/{qty}) - status {tr.orderStatus.status}")
+            state["exited"] = None     # try again next poll
+            return
+        pts = fill - entry_px
+        on_journal({"date": str(today), "proxy": sym, "window": "Overnight close->open",
+                    "qty": qty, "entry": round(entry_px, 2), "exit": round(fill, 2),
+                    "outcome": "overnight", "pts": round(pts, 2),
+                    "dollars": round(pts * qty, 2), "exposure": "", "note": ""})
+        log(f"OVERNIGHT CLOSED {sym}: {qty} @ {entry_px:.2f} -> {fill:.2f} = "
+            f"${pts * qty:+,.0f}")
+        return
+    if (block == "afternoon" and not pos and state["entered"] != today
+            and time_of_day(*OVERNIGHT["entry"]) <= t < time_of_day(*OVERNIGHT["deadline"])):
+        state["entered"] = today
+        loss = on_loss_28d(today)
+        if loss <= -OVERNIGHT["halt_28d"]:
+            on_journal({"date": str(today), "proxy": sym, "window": "Overnight close->open",
+                        "outcome": "overnight-skip-halt",
+                        "note": f"28-day overnight P&L ${loss:.0f}"})
+            log(f"OVERNIGHT HALT: 28-day P&L ${loss:,.0f} <= -${OVERNIGHT['halt_28d']:,.0f}")
+            return
+        exp, rv, px = on_exposure(ib, contract)
+        live = fresh_px(ib, contract, None) or px
+        if not exp or not live:
+            on_journal({"date": str(today), "proxy": sym, "window": "Overnight close->open",
+                        "outcome": "overnight-skip-nodata", "note": f"exp={exp} px={live}"})
+            log("OVERNIGHT skipped: no sizing data")
+            return
+        qty = int(OVERNIGHT["base"] * exp / live)
+        if qty < 1:
+            return
+        if dry:
+            on_journal({"date": str(today), "proxy": sym, "window": "Overnight close->open",
+                        "qty": qty, "entry": round(live, 2), "outcome": "overnight-dry",
+                        "exposure": round(exp, 2), "note": f"rv20 {rv:.1%}"})
+            log(f"OVERNIGHT dry-run: would BUY {qty} {sym} @ ~{live:.2f} ({exp:.2f}x)")
+            return
+        o = MarketOrder("BUY", qty)
+        tr = ib.placeOrder(contract, o)
+        fill, filled = _wait_fill(ib, tr, 60)
+        on_journal({"date": str(today), "proxy": sym, "window": "Overnight close->open",
+                    "qty": filled or qty, "entry": round(fill or live, 2),
+                    "outcome": "overnight-open" if filled else "overnight-unfilled",
+                    "exposure": round(exp, 2), "note": f"rv20 {rv:.1%}"})
+        log(f"OVERNIGHT OPEN {sym}: {filled}/{qty} @ {fill or live:.2f} "
+            f"(exposure {exp:.2f}x, rv20 {rv:.1%}, ${OVERNIGHT['base'] * exp:,.0f})")
+
+
 def risk_state(equity, intraday_pnl=0.0):
     """Evaluate the tiered breakers. Returns (halt_reason|None, size_factor)."""
     rows = [r for r in journal_rows() if r.get("outcome") not in
@@ -702,6 +870,8 @@ def flatten_all(ib, tickers=None):
         if pos.position == 0:
             continue
         c = pos.contract
+        if c.symbol not in PROXY_OF:
+            continue   # v4.11: the overnight VOO position is not ours to flatten
         c.exchange = "SMART"
         action = "SELL" if pos.position > 0 else "BUY"
         ref = fresh_px(ib, c, (tickers or {}).get(c.symbol)) or pos.avgCost
@@ -769,7 +939,8 @@ def reconcile_fills(ib, today):
     raises; never touches orders."""
     try:
         fills = [f for f in ib.fills()
-                 if f.time.astimezone(NY).date() == today]
+                 if f.time.astimezone(NY).date() == today
+                 and f.contract.symbol in PROXY_OF]   # v4.11: VOO has its own journal
         by_sym = _fifo_closed(fills)
         rows = [r for r in journal_rows() if r.get("date") == str(today)
                 and str(r.get("outcome")) in CLOSED_OUTCOMES]
@@ -988,6 +1159,16 @@ def main():
         contracts[sym] = c
         tickers[sym] = ib.reqMktData(c, "", False, False)
 
+    on_contract = None
+    if OVERNIGHT["on"] and not os.path.exists(ON_KILL):
+        try:
+            on_contract = Stock(OVERNIGHT["sym"], "SMART", "USD", primaryExchange="ARCA")
+            ib.qualifyContracts(on_contract)
+        except Exception as e:
+            log(f"overnight: could not qualify {OVERNIGHT['sym']}: {e}")
+            on_contract = None
+    on_state = {"entered": None, "exited": None}
+
     def px_of(sym):
         # v4.7.2: one price source for every execution decision
         return fresh_px(ib, contracts[sym], tickers.get(sym))
@@ -1015,7 +1196,8 @@ def main():
         intraday = 0.0
         if not dry:
             intraday = realized_pnl_today([f for f in ib.fills()
-                                           if f.time.astimezone(NY).date() == today])
+                                           if f.time.astimezone(NY).date() == today
+                                           and f.contract.symbol in PROXY_OF])
             if intraday <= -MAX_DAILY_LOSS and halted_day != today:
                 log(f"DAILY LOSS CUTOFF hit ({intraday:.0f}) — flattening, done for today.")
                 write_halt(f"daily loss limit hit (${intraday:,.0f}) - done for today")
@@ -1256,6 +1438,13 @@ def main():
                 else:
                     open_mgmt.remove(m)
 
+        # v4.11 overnight leg: sell at the open, buy at the close
+        if on_contract is not None:
+            try:
+                overnight_step(ib, on_contract, now, today, block, dry, on_state)
+            except Exception as e:
+                log(f"overnight step failed: {e}")
+
         # scan active windows
         if halted_day != today:
             for leg in legs:
@@ -1393,7 +1582,10 @@ def main():
                     open_mgmt.append(placed)
 
         # cloud mode: leave early once every window is closed and nothing is open
-        if block and not open_mgmt:
+        # (v4.11: the afternoon run stays for the 15:57 overnight entry)
+        on_wait = (on_contract is not None and block == "afternoon"
+                   and now.time() < time_of_day(15, 59, 45))
+        if block and not open_mgmt and not on_wait:
             last_close = max(
                 datetime(today.year, today.month, today.day, tzinfo=NY)
                 + timedelta(minutes=l["wmin"] + 60) for l in legs)
