@@ -20,6 +20,8 @@ Checks (NY date = today):
   4. no closed trade today lost worse than 1.3R  -> a stop failed to protect
   5. no closed trade today exceeded ~1.5x the
      $1,000 risk budget in dollars               -> sizing / slippage bug
+  6. overnight leg (v4.11): an entry (or skip) row today, a close row
+     today when yesterday opened one, no single night worse than -$6,000
 Weekends and NYSE full-day holidays are skipped.
 """
 import csv
@@ -202,6 +204,50 @@ def main():
                      + "; ".join(f"{t} {o} {r:+.2f}R" for t, o, r, _ in closed))
     else:
         notes.append(f"trades today: none closed ({len(rows)} journal rows)")
+
+    # 6. overnight leg (v4.11): an entry row today (or a documented skip),
+    #    and a close row today if the previous trading day opened one
+    ON_START = "2026-12-04"
+    if today >= ON_START:
+        orows = []
+        try:
+            with open(os.path.join(ROOT, "data", "overnight_journal.csv"), newline="") as f:
+                orows = list(csv.DictReader(f))
+        except FileNotFoundError:
+            pass
+        except Exception as e:
+            problems.append(f"data/overnight_journal.csv unreadable ({e})")
+        tod = [r for r in orows if r.get("date") == today]
+        opened = [r for r in tod if r.get("outcome") == "overnight-open"]
+        skipped = [r for r in tod if (r.get("outcome") or "").startswith("overnight-skip")
+                   or r.get("outcome") == "overnight-unfilled"]
+        closed_t = [r for r in tod if r.get("outcome") == "overnight"]
+        if not opened and not skipped and today > ON_START:
+            problems.append("OVERNIGHT: no VOO entry today and no skip row - the afternoon "
+                            "run was not alive at 15:57 ET")
+        elif skipped and not opened:
+            notes.append("overnight: entry skipped - " + "; ".join(
+                f"{r.get('outcome')} {r.get('note') or ''}".strip() for r in skipped))
+        prev_open = [r for r in orows if r.get("outcome") == "overnight-open"
+                     and r.get("date") < today]
+        last_close = max((r.get("date") for r in orows if r.get("outcome") == "overnight"), default="")
+        if prev_open and prev_open[-1].get("date") > last_close and not closed_t:
+            problems.append(f"OVERNIGHT: position bought {prev_open[-1].get('date')} was NOT "
+                            f"sold today - no run connected after 09:30 ET")
+        for r in closed_t:
+            try:
+                usd = float(r.get("dollars") or 0)
+            except ValueError:
+                usd = 0.0
+            notes.append(f"overnight: {r.get('qty')} VOO {r.get('entry')} -> {r.get('exit')} "
+                         f"= {usd:+,.0f}$")
+            if usd < -6000:
+                problems.append(f"OVERNIGHT: one night lost {usd:+,.0f}$ - beyond anything "
+                                f"in the 5-year study (worst night ~-3.7% of base)")
+        if opened:
+            o = opened[-1]
+            notes.append(f"overnight: holding {o.get('qty')} VOO @ {o.get('entry')} "
+                         f"({o.get('exposure')}x) into tomorrow")
 
     # report
     head = f"Silver Bullet watchdog - {today}"
