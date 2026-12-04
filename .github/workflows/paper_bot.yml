@@ -229,10 +229,18 @@ jobs:
                 | grep -v '^date,' | sort -u >> /tmp/j.csv || true
               cp /tmp/j.csv data/bot_journal.csv
             fi
+            # 2026-12-04: the overnight leg keeps its own journal
+            if [ -f bot/sb_overnight_journal.csv ]; then
+              touch data/overnight_journal.csv
+              head -1 bot/sb_overnight_journal.csv > /tmp/oj.csv
+              tail -n +2 -q data/overnight_journal.csv bot/sb_overnight_journal.csv 2>/dev/null \
+                | grep -v '^date,' | sort -u >> /tmp/oj.csv || true
+              cp /tmp/oj.csv data/overnight_journal.csv
+            fi
             if [ "$NOOP" = false ] && [ -s /tmp/status.json ]; then
               cp /tmp/status.json data/bot_status.json
             fi
-            git add data/bot_journal.csv data/bot_status.json 2>/dev/null || true
+            git add data/bot_journal.csv data/bot_status.json data/overnight_journal.csv 2>/dev/null || true
             if git diff --cached --quiet; then echo "nothing to commit"; break; fi
             git commit -q -m "bot: status/journal update"
             git push -q origin HEAD:main && break
