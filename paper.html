@@ -110,10 +110,56 @@
       IBKR. Risk $1,000/trade · daily halt −$2,000 · 7-day breaker −$10,000 ·
       all-time breaker −$20,000.</div>
   </div>
+
+  <div class="panel">
+    <h2>Overnight leg — VOO, buy the close / sell the open (since 2026-12-04)</h2>
+    <div id="onSum" class="note" style="margin-top:0">loading…</div>
+    <div style="overflow-x:auto"><table id="onTbl"></table></div>
+    <div class="note">A second engine on the same paper account, sized to volatility
+      ($100,000 × min(1.5, 15% ÷ 20-day realized vol)). Bought at 15:57 ET by the
+      afternoon run, sold at the 9:30 open by the next run. Own journal and own
+      breaker (no entries while the last 28 days are ≤ −$6,000); it never touches
+      the SPY/QQQ legs' numbers above. Evidence: 5 years of daily SPY, overnight-only
+      +58% vs intraday-only +24%.</div>
+  </div>
 </div>
 
 <script>
 const GO_LIVE = "2026-09-21";
+// v4.11 overnight leg panel (own journal, own parser - notes may contain commas)
+async function loadOvernight(){
+  const sum=document.getElementById("onSum"), tbl=document.getElementById("onTbl");
+  let rows=[];
+  try{
+    const r=await fetch("data/overnight_journal.csv?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){
+      const lines=(await r.text()).trim().split(/\r?\n/);
+      if(lines.length>1){
+        const head=lines[0].split(",");
+        const split=l=>{const o=[];let cur="",q=false;for(const ch of l){if(ch==='"'){q=!q;continue}if(ch===','&&!q){o.push(cur);cur="";continue}cur+=ch}o.push(cur);return o;};
+        rows=lines.slice(1).map(l=>{const c=split(l);const o={};head.forEach((h,i)=>o[h]=c[i]??"");return o;});
+      }
+    }
+  }catch(e){}
+  const f$=v=>(v<0?"−$":"$")+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
+  const closed=rows.filter(r=>r.outcome==="overnight");
+  const open=rows.filter(r=>r.outcome==="overnight-open").slice(-1)[0];
+  if(!rows.length){ sum.textContent="No overnight entries yet — the first one is bought at 15:57 ET on the next trading day."; tbl.innerHTML=""; return; }
+  const tot=closed.reduce((a,r)=>a+(parseFloat(r.dollars)||0),0);
+  const wins=closed.filter(r=>parseFloat(r.dollars)>0).length;
+  let txt=`${closed.length} nights closed · ${wins} up / ${closed.length-wins} down · net <b class="${tot>0?"up":(tot<0?"dn":"")}">${f$(tot)}</b>`;
+  const lastClose=closed.slice(-1)[0], lastOpen=rows.slice(-1)[0];
+  if(open && (!lastClose || open.date>=lastClose.date)) txt+=` · <b>holding ${open.qty} VOO</b> bought ${open.date} @ ${open.entry} (${open.exposure}× exposure)`;
+  sum.innerHTML=txt;
+  const head=["Date","Event","Qty","Entry","Exit","Pts","P&L","Exposure","Note"];
+  const body=[...rows].reverse().slice(0,40).map(r=>{
+    const d=parseFloat(r.dollars);
+    const ev=r.outcome==="overnight"?"closed at the open":r.outcome==="overnight-open"?"bought at the close":r.outcome.replace("overnight-","").replace(/-/g," ");
+    return `<tr class="${r.outcome==="overnight"?"":"sig"}"><td>${r.date}</td><td>${ev}</td><td class="num">${r.qty||"—"}</td><td class="num">${r.entry||"—"}</td><td class="num">${r.exit||"—"}</td><td class="num">${r.pts||"—"}</td><td class="num ${isNaN(d)?"":(d>0?"up":(d<0?"dn":""))}">${isNaN(d)?"—":f$(d)}</td><td class="num">${r.exposure?r.exposure+"×":"—"}</td><td>${r.note||""}</td></tr>`;
+  }).join("");
+  tbl.innerHTML="<tr>"+head.map((h,i)=>`<th class="${i>=2&&i<=7?"num":""}">${h}</th>`).join("")+"</tr>"+body;
+}
+loadOvernight(); setInterval(loadOvernight, 5*60*1000);
 const fmt$ = v => (v<0?"−$":"$") + Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
 const cls = v => v>0?"up":(v<0?"dn":"");
 
