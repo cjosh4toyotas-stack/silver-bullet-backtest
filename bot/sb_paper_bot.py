@@ -2,6 +2,17 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.10.1 (2026-12-03): DEPENDENCY CRASH. ib_async 3.0.0 was released on
+12/2 17:26 UTC and the workflow installed whatever was newest; 3.0 returns
+bar prices as decimal.Decimal, so the first window with a sweep crashed in
+min_gap ("unsupported operand type(s) for *: 'decimal.Decimal' and
+'float'"): 12/3 morning run died at 08:30 ET inside the pre-market window,
+the afternoon block then started 4 hours late and the day traded nothing.
+Fixes: the workflow pins ib_async==2.1.0 (the version every live trade so
+far ran on) and fetch_bars()/bar_px() cast every price to float so a
+future library change cannot take the bot down the same way. No strategy
+change.
+
 v4.10 (2026-12-01): TREND FILTER OFF + LEG AUTO-BENCH. The v4.8 trend
 filter was justified only on the ES futures engine; replayed over the 28
 live IBKR SPY trades (9/22-12/1) it removes 3 of the 6 winners (9/25, 9/28,
@@ -670,8 +681,8 @@ def fetch_bars(ib, contract):
         t = b.date if isinstance(b.date, datetime) else None
         if t is None:
             continue
-        bars.append({"ny": t.astimezone(NY), "o": b.open, "h": b.high,
-                     "l": b.low, "c": b.close})
+        bars.append({"ny": t.astimezone(NY), "o": float(b.open),
+                     "h": float(b.high), "l": float(b.low), "c": float(b.close)})
     # drop the still-forming bar
     now = datetime.now(NY)
     if bars and bars[-1]["ny"] + timedelta(minutes=5) > now:
