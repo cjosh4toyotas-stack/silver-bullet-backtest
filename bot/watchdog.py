@@ -10,7 +10,10 @@ workflow run FAILED - and GitHub emails the repo owner about failed runs.
 
 Checks (NY date = today):
   1. every block (london / morning / afternoon) has a
-     "bot: run started (<block>)" commit today  -> a block never launched
+     "bot: run started (<block>)" commit today, and its first start is
+     before the block's first window              -> launcher problem
+  1b. no bot_status.json committed today says "failure"
+     (a later successful run must not hide a crash) -> code/library problem
   2. data/bot_status.json is from today, connected, outcome success,
      no halt                                     -> gateway / login / breaker
   3. no journal row today is "rejected"          -> IBKR refused an order
@@ -51,25 +54,61 @@ def ny_date(utc_str):
         return None
 
 
+# a block that starts after this (NY clock) has already lost windows:
+# london opens 03:00, pre-market 08:00, late-morning 11:00
+START_DEADLINE = {"london": "03:00", "morning": "08:00", "afternoon": "11:00"}
+
+
 def run_started_blocks(today):
-    """Blocks with a 'bot: run started (<block>)' commit dated today (NY)."""
+    """{block: earliest NY start time 'HH:MM'} from today's
+    'bot: run started (<block>)' commits."""
     out = subprocess.run(
         ["git", "log", "--format=%aI %s", "--since=2 days ago"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    seen = set()
+    seen = {}
     for line in out.splitlines():
         if "run started (" not in line:
             continue
         stamp, _, msg = line.partition(" ")
         try:
-            day = datetime.fromisoformat(stamp).astimezone(NY).strftime("%Y-%m-%d")
+            t = datetime.fromisoformat(stamp).astimezone(NY)
         except ValueError:
             continue
-        if day != today:
+        if t.strftime("%Y-%m-%d") != today:
             continue
         blk = msg.split("run started (", 1)[1].split(")", 1)[0]
-        seen.add(blk)
+        hhmm = t.strftime("%H:%M")
+        if blk not in seen or hhmm < seen[blk]:
+            seen[blk] = hhmm
     return seen
+
+
+def failed_runs_today(today):
+    """Every bot_status.json version committed today whose outcome is
+    'failure' (the newest status alone hides a crash that a later run
+    papered over - 12/3: morning crashed 08:30, afternoon later 'success')."""
+    out = subprocess.run(
+        ["git", "log", "--format=%H %aI", "--since=2 days ago", "--", "data/bot_status.json"],
+        cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    failed = []
+    for line in out.splitlines():
+        sha, _, stamp = line.partition(" ")
+        try:
+            t = datetime.fromisoformat(stamp).astimezone(NY)
+        except ValueError:
+            continue
+        if t.strftime("%Y-%m-%d") != today:
+            continue
+        raw = subprocess.run(["git", "show", f"{sha}:data/bot_status.json"],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+        try:
+            st = json.loads(raw)
+        except ValueError:
+            continue
+        if st.get("outcome") == "failure":
+            failed.append(f"{st.get('block')} run {st.get('run_id')} FAILED at "
+                          f"{t:%H:%M} ET (connected={st.get('connected')})")
+    return failed
 
 
 def main():
@@ -82,13 +121,22 @@ def main():
     problems = []
     notes = []
 
-    # 1. did every block launch?
+    # 1. did every block launch, and on time?
     started = run_started_blocks(today)
     for blk in BLOCKS:
         if blk not in started:
-            problems.append(f"{blk} block NEVER STARTED today - check cron-job.org "
-                            f"and the GitHub Actions page")
-    notes.append("blocks started: " + (", ".join(b for b in BLOCKS if b in started) or "none"))
+            problems.append(f"{blk} block NEVER STARTED today - launcher problem "
+                            f"(cron-job.org token?) - check the GitHub Actions page")
+        elif started[blk] > START_DEADLINE[blk]:
+            problems.append(f"{blk} block started LATE at {started[blk]} ET "
+                            f"(deadline {START_DEADLINE[blk]}) - windows were missed; "
+                            f"the exact-time launcher did not land")
+    notes.append("blocks started: " + (", ".join(f"{b} {started[b]} ET" for b in BLOCKS if b in started) or "none"))
+
+    # 1b. any run that crashed today, even if a later run succeeded
+    for f in failed_runs_today(today):
+        problems.append(f"RUN CRASHED: {f} - this is a code/library problem, "
+                        f"read that run's log on the Actions page")
 
     # 2. last status
     try:
