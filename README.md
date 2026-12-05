@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-05 02:03 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 34466 bars, 2026-06-08 → 2026-12-04; CL: 34292 bars, 2026-06-09 → 2026-12-04; ES: 34193 bars, 2026-06-09 → 2026-12-04
+**Last updated:** 2026-12-05 10:34 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 34466 bars, 2026-06-08 → 2026-12-04; CL: 34292 bars, 2026-06-09 → 2026-12-04; ES: 34193 bars, 2026-06-09 → 2026-12-04
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -58,7 +58,7 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 | 5 | FADE the setup (take opposite side) | 112 | 26.8% | -0.372 | -41.63 | 0.51 | -0.282 (45) | -0.359 (57) | -0.846 (10) | -0.419 → -0.268 | — |
 | 6 | 1.5R target · stop@sweep | 112 | 28.6% | -0.396 | -44.33 | 0.47 | -0.43 (45) | -0.325 (57) | -0.646 (10) | -0.41 → -0.365 | — |
 | 7 | 3R target · stop@sweep | 112 | 21.4% | -0.418 | -46.84 | 0.49 | -0.45 (45) | -0.335 (57) | -0.746 (10) | -0.308 → -0.66 | — |
-| 8 | 3R target · stop@gap edge | 250 | 18.4% | -0.396 | -99.11 | 0.57 | -0.485 (90) | -0.322 (88) | -0.377 (72) | -0.368 → -0.46 | — |
+| 8 | 3R target · stop@gap edge | 250 | 18.4% | -0.397 | -99.18 | 0.57 | -0.485 (90) | -0.322 (88) | -0.377 (72) | -0.368 → -0.461 | — |
 | 9 | 1.5R target · stop@gap edge | 250 | 25.2% | -0.492 | -123.09 | 0.42 | -0.608 (90) | -0.486 (88) | -0.356 (72) | -0.474 → -0.534 | — |
 | 10 | 2R target · stop@gap edge | 250 | 20.8% | -0.498 | -124.59 | 0.44 | -0.608 (90) | -0.395 (88) | -0.488 (72) | -0.517 → -0.456 | — |
 | 11 | 1R target · stop@gap edge | 250 | 26.8% | -0.586 | -146.59 | 0.29 | -0.708 (90) | -0.543 (88) | -0.488 (72) | -0.569 → -0.625 | — |
