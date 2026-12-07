@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07 00:07",
+ "generated_utc": "2026-12-07 08:53",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 34476,
+   "bars": 34581,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-06 18:55"
+   "last_ny": "2026-12-07 03:40"
   },
   {
    "contract": "CL",
-   "bars": 34302,
+   "bars": 34407,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-06 18:55"
+   "last_ny": "2026-12-07 03:40"
   },
   {
    "contract": "ES",
-   "bars": 34203,
+   "bars": 34308,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-06 18:55"
+   "last_ny": "2026-12-07 03:40"
   }
  ],
  "overall": {
@@ -3010,8 +3010,8 @@
    "label": "3R target \u00b7 stop@gap edge",
    "n": 250,
    "win_rate": 18.4,
-   "avg_r": -0.397,
-   "total_r": -99.18,
+   "avg_r": -0.396,
+   "total_r": -99.11,
    "pf": 0.57,
    "per_market": {
     "NQ": {
@@ -3028,7 +3028,7 @@
     }
    },
    "is_avg_r": -0.368,
-   "oos_avg_r": -0.461,
+   "oos_avg_r": -0.46,
    "robust": false
   },
   {
@@ -11929,11 +11929,11 @@
      "target": 7848.75,
      "risk_pts": 4.75,
      "outcome": "time",
-     "exit": 7850.75,
-     "pts": 7.5,
-     "r": 1.58,
-     "r_net": 1.537,
-     "dollars": 365.0
+     "exit": 7850.5,
+     "pts": 7.75,
+     "r": 1.63,
+     "r_net": 1.589,
+     "dollars": 377.5
     },
     {
      "market": "ES",
@@ -12289,11 +12289,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.0,
-     "pts": 14.75,
-     "r": 0.84,
-     "r_net": 0.831,
-     "dollars": 727.5
+     "exit": 7718.5,
+     "pts": 15.25,
+     "r": 0.87,
+     "r_net": 0.86,
+     "dollars": 752.5
     },
     {
      "market": "ES",
