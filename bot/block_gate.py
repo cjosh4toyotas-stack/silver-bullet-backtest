@@ -37,6 +37,11 @@ ENDS = {"london": 370, "morning": 655, "afternoon": 995}
 HORIZON = timedelta(minutes=90)   # claim a block up to 90 min early; longer
                                   # would risk GitHub's 6h job limit killing a
                                   # run mid-trade (sleep + London block + setup)
+# 2026-12-07: the afternoon block (10:56-16:35, 5h39m) only fits inside the
+# 6h job limit if the run starts after ~10:37 ET; claimed 90 min early it
+# was being killed at 15:58 every day. Afternoon: at most 15 min early.
+HORIZONS = {"london": HORIZON, "morning": HORIZON,
+            "afternoon": timedelta(minutes=15)}
 MIN_LEFT = timedelta(minutes=10)  # don't claim a block with <10 min left: a
                                   # fresh run can't trade or manage anything in
                                   # that time, and it would overwrite the day's
@@ -92,17 +97,17 @@ if arg == "auto":
     done = covered_today()
     for i, block in enumerate(order):
         start, end = window(block)
-        if now < end - MIN_LEFT and (start - now) <= HORIZON:
+        if now < end - MIN_LEFT and (start - now) <= HORIZONS[block]:
             if block == done and i + 1 < len(order):
                 # this block is already being handled today; if the next one
                 # starts within the horizon, claim that instead of re-running
                 nstart, nend = window(order[i + 1])
-                if now < nend - MIN_LEFT and (nstart - now) <= HORIZON:
+                if now < nend - MIN_LEFT and (nstart - now) <= HORIZONS[order[i + 1]]:
                     emit(order[i + 1], str(max(0, int((nstart - now).total_seconds()))))
             emit(block, str(max(0, int((start - now).total_seconds()))))
     emit("none", "SKIP")
 else:
     start, end = window(arg)
-    if now >= end - MIN_LEFT or (start - now) > HORIZON:
+    if now >= end - MIN_LEFT or (start - now) > HORIZONS[arg]:
         emit(arg, "SKIP")
     emit(arg, str(max(0, int((start - now).total_seconds()))))
