@@ -2,6 +2,23 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.11.1 (2026-12-07): OVERNIGHT LEG FIXED - it never actually held
+overnight. Two defects, both visible in data/overnight_journal.csv (12/4
+and 12/7: bought 15:57, sold 20 seconds later, +$24; 12/7 twice):
+  1. the exit rule "sell in regular hours after 09:30" also matched the
+     poll right after the 15:57 entry. Exits now happen only BEFORE 15:50
+     ET (a position seen after that is tonight's, not last night's), and
+     an entry is skipped when the merged journal already shows an
+     "overnight-open" row today (a second run cannot double-buy).
+  2. GitHub kills a job after 6 hours. The afternoon run was being
+     launched at ~10:00 ET (dispatch 09:47 + 90-min early claim), so it
+     was cancelled at 15:58 ET every day - right after the entry; a fresh
+     run then started, found no position, bought again, and sold again.
+     bot/block_gate.py now claims the afternoon block at most 15 minutes
+     early, and the cron-job.org afternoon launcher moves to 10:42 ET, so
+     the job clock runs out after the 16:35 block end.
+No strategy change; the Silver Bullet legs are untouched.
+
 v4.11 (2026-12-04): OVERNIGHT LEG (VOO close->open), a second engine that
 competes with Silver Bullet on the same account. Evidence, 5 years of
 daily SPY from IBKR (Dec 2021-Dec 2026, dividends not counted): holding
@@ -707,8 +724,10 @@ def overnight_step(ib, contract, now, today, block, dry, state):
     pos = next((p for p in ib.positions()
                 if p.contract.symbol == sym and p.position), None)
     t = now.time()
+    # v4.11.1: only LAST NIGHT's position is sold (regular hours, before
+    # 15:50); after that any VOO position is tonight's and is kept
     if (pos and pos.position > 0 and state["exited"] != today
-            and time_of_day(*OVERNIGHT["exit"]) <= t < time_of_day(16, 0)):
+            and time_of_day(*OVERNIGHT["exit"]) <= t < time_of_day(15, 50)):
         state["exited"] = today
         qty = int(abs(pos.position))
         entry_px = float(pos.avgCost or 0)
@@ -733,6 +752,11 @@ def overnight_step(ib, contract, now, today, block, dry, state):
     if (block == "afternoon" and not pos and state["entered"] != today
             and time_of_day(*OVERNIGHT["entry"]) <= t < time_of_day(*OVERNIGHT["deadline"])):
         state["entered"] = today
+        # v4.11.1: a second run the same afternoon must not buy again
+        if any(r.get("date") == str(today) and r.get("outcome") == "overnight-open"
+               for r in on_rows()):
+            log("OVERNIGHT: already bought today per the journal - no second entry")
+            return
         loss = on_loss_28d(today)
         if loss <= -OVERNIGHT["halt_28d"]:
             on_journal({"date": str(today), "proxy": sym, "window": "Overnight close->open",
