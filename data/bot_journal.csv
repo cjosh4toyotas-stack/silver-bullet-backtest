@@ -109,3 +109,5 @@ date,proxy,market,window,bias,qty,entry,stop,target,exit,outcome,pts,r,dollars
 2026-12-01,QQQ,NQ,Midday 12-1p,bear,568,667.42,,,668.18,stop,-0.76,-0.86,-431.68
 2026-12-01,SPY,ES,Late-morning 11a-12p,bear,,737.93,739.63,733.68,,skip-against-trend,,,
 2026-12-04,SPY,ES,Pre-settle 1:30-2:30p,bull,,729.21,728.95,729.99,,skip-stop-too-tight,,,
+2026-12-08,SPY,ES,London 3-4a,bull,,723.98,723.24,726.2,,signal,,,
+2026-12-08,SPY,ES,London 3-4a,bull,1351,723.98,,,723.17,stop,-0.81,-1.09,-1091.11
