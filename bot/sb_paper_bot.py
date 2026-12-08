@@ -15,9 +15,11 @@ and 12/7: bought 15:57, sold 20 seconds later, +$24; 12/7 twice):
      was cancelled at 15:58 ET every day - right after the entry; a fresh
      run then started, found no position, bought again, and sold again.
      bot/block_gate.py now claims the afternoon block at most 15 minutes
-     early, and the cron-job.org afternoon launcher moves to 10:42 ET, so
-     the job clock runs out after the 16:35 block end.
-No strategy change; the Silver Bullet legs are untouched.
+     early, the afternoon block now ends 16:20 instead of 16:35 (the only
+     effect: a Pre-settle position still open at 16:20 is flattened 15 min
+     sooner), and the cron-job.org afternoon launcher moves to 9:42 CT
+     (10:42 ET), so the job clock (358 min) ends well after the block.
+No strategy change otherwise; the Silver Bullet legs are untouched.
 
 v4.11 (2026-12-04): OVERNIGHT LEG (VOO close->open), a second engine that
 competes with Silver Bullet on the same account. Evidence, 5 years of
@@ -425,8 +427,8 @@ PROXY_OF = {"SPY": "ES", "QQQ": "NQ"}
 BLOCKS = {
     "london":    (145, 370, ["London 3-4a"]),
     "morning":   (445, 655, ["Pre-market 8-9a", "NYMEX open 9-10a"]),
-    "afternoon": (656, 995, ["Late-morning 11a-12p", "Midday 12-1p",
-                             "Pre-settle 1:30-2:30p"]),
+    "afternoon": (656, 980, ["Late-morning 11a-12p", "Midday 12-1p",
+                             "Pre-settle 1:30-2:30p"]),   # v4.11.1: ends 16:20
 }
 
 # ---------------- detection (ported verbatim from update.py) ----------------
