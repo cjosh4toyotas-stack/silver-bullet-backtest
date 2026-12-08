@@ -33,13 +33,14 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 BLOCKS = {"london": 145, "morning": 445, "afternoon": 656}
-ENDS = {"london": 370, "morning": 655, "afternoon": 995}
+ENDS = {"london": 370, "morning": 655, "afternoon": 980}   # 2026-12-07: afternoon ends 16:20
 HORIZON = timedelta(minutes=90)   # claim a block up to 90 min early; longer
                                   # would risk GitHub's 6h job limit killing a
                                   # run mid-trade (sleep + London block + setup)
-# 2026-12-07: the afternoon block (10:56-16:35, 5h39m) only fits inside the
-# 6h job limit if the run starts after ~10:37 ET; claimed 90 min early it
-# was being killed at 15:58 every day. Afternoon: at most 15 min early.
+# 2026-12-07: the afternoon block (10:56-16:20, 5h24m) only fits inside the
+# 6h job limit (358 min) if the run starts after ~10:22 ET; claimed 90 min
+# early it was being killed at 15:58 every day. Afternoon: at most 15 min
+# early, so the earliest start is 10:41 and the clock ends 16:39 at worst.
 HORIZONS = {"london": HORIZON, "morning": HORIZON,
             "afternoon": timedelta(minutes=15)}
 MIN_LEFT = timedelta(minutes=10)  # don't claim a block with <10 min left: a
