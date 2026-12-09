@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09 12:47",
+ "generated_utc": "2026-12-09 13:18",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 35178,
+   "bars": 35184,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-09 07:35"
+   "last_ny": "2026-12-09 08:05"
   },
   {
    "contract": "CL",
-   "bars": 35006,
+   "bars": 35012,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-09 07:35"
+   "last_ny": "2026-12-09 08:05"
   },
   {
    "contract": "ES",
-   "bars": 34905,
+   "bars": 34911,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-09 07:35"
+   "last_ny": "2026-12-09 08:05"
   }
  ],
  "overall": {
@@ -3002,13 +3002,13 @@
    "label": "2R \u00b7 no time exit (hold 6.5h)",
    "n": 116,
    "win_rate": 22.4,
-   "avg_r": -0.369,
-   "total_r": -42.83,
+   "avg_r": -0.374,
+   "total_r": -43.38,
    "pf": 0.54,
    "per_market": {
     "NQ": {
      "n": 47,
-     "avg_r": -0.392
+     "avg_r": -0.404
     },
     "CL": {
      "n": 10,
@@ -3020,7 +3020,7 @@
     }
    },
    "is_avg_r": -0.381,
-   "oos_avg_r": -0.342,
+   "oos_avg_r": -0.358,
    "robust": false
   },
   {
