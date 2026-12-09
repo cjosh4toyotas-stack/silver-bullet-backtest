@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09 17:15",
+ "generated_utc": "2026-12-09 17:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 35231,
+   "bars": 35237,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-09 12:00"
+   "last_ny": "2026-12-09 12:30"
   },
   {
    "contract": "CL",
-   "bars": 35059,
+   "bars": 35065,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-09 12:00"
+   "last_ny": "2026-12-09 12:30"
   },
   {
    "contract": "ES",
-   "bars": 34958,
+   "bars": 34964,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-09 12:00"
+   "last_ny": "2026-12-09 12:30"
   }
  ],
  "overall": {
@@ -3232,6 +3232,18 @@
    "robust": false
   },
   {
+   "id": "cl-720-1",
+   "label": "Midday 12-1p \u00b7 1R",
+   "n": 4,
+   "win_rate": 50.0,
+   "avg_r": -0.369,
+   "total_r": -1.48,
+   "pf": 0.4,
+   "is_avg_r": -1.225,
+   "oos_avg_r": 0.486,
+   "robust": false
+  },
+  {
    "id": "cl-810-1",
    "label": "Pre-settle 1:30-2:30p \u00b7 1R",
    "n": 5,
@@ -3241,18 +3253,6 @@
    "pf": 0.54,
    "is_avg_r": -0.444,
    "oos_avg_r": -0.087,
-   "robust": false
-  },
-  {
-   "id": "cl-720-1",
-   "label": "Midday 12-1p \u00b7 1R",
-   "n": 3,
-   "win_rate": 33.3,
-   "avg_r": -0.514,
-   "total_r": -1.54,
-   "pf": 0.37,
-   "is_avg_r": -1.225,
-   "oos_avg_r": 0.909,
    "robust": false
   },
   {
@@ -3294,13 +3294,13 @@
   {
    "id": "cl-720-2",
    "label": "Midday 12-1p \u00b7 2R",
-   "n": 3,
-   "win_rate": 0.0,
-   "avg_r": -1.18,
-   "total_r": -3.54,
-   "pf": 0.0,
+   "n": 4,
+   "win_rate": 25.0,
+   "avg_r": -0.869,
+   "total_r": -3.48,
+   "pf": 0.02,
    "is_avg_r": -1.225,
-   "oos_avg_r": -1.091,
+   "oos_avg_r": -0.514,
    "robust": false
   },
   {
