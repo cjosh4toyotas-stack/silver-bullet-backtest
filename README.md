@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-09 14:18 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 35196 bars, 2026-06-08 → 2026-12-09; CL: 35024 bars, 2026-06-09 → 2026-12-09; ES: 34923 bars, 2026-06-09 → 2026-12-09
+**Last updated:** 2026-12-09 14:42 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 35201 bars, 2026-06-08 → 2026-12-09; CL: 35029 bars, 2026-06-09 → 2026-12-09; ES: 34928 bars, 2026-06-09 → 2026-12-09
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -43,7 +43,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
 | OLD — base spec · all markets · all windows | 116 | 27.6% | -0.307 | -35.56 | 0.59 | -0.362 → -0.178 |
-| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 90 | 44.4% | -0.053 | -4.74 | 0.91 | 0.116 → -0.427 |
+| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 91 | 44.0% | -0.063 | -5.77 | 0.89 | 0.099 → -0.428 |
 
 ## System Lab — which variant is most profitable?
 
@@ -86,7 +86,7 @@ Simulation of adaptive re-optimization with **zero hindsight**: every 14 days, t
 
 | Trades | Win % | Avg R | **Total R** | PF | At 2× costs | Specs churned |
 |---|---|---|---|---|---|---|
-| 39 | 28.2% | -0.216 | **-8.41** | 0.63 | -9.94 | 10 distinct specs |
+| 40 | 27.5% | -0.236 | **-9.45** | 0.6 | -11.01 | 10 distinct specs |
 
 **Reading:** negative or flat walk-forward means the re-optimization process itself has no demonstrated edge — each period's 'best' specs did not stay best. High spec churn reinforces it: a real edge picks the same specs repeatedly; noise picks new ones each time.
 
