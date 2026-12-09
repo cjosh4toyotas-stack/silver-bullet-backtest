@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-08 20:49 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 34999 bars, 2026-06-08 → 2026-12-08; CL: 34826 bars, 2026-06-09 → 2026-12-08; ES: 34726 bars, 2026-06-09 → 2026-12-08
+**Last updated:** 2026-12-09 05:36 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 35043 bars, 2026-06-08 → 2026-12-09; CL: 34871 bars, 2026-06-09 → 2026-12-09; ES: 34770 bars, 2026-06-09 → 2026-12-09
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -54,8 +54,8 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 | 1 | 2R · breakeven stop after +1R | 114 | 22.8% | -0.197 | -22.42 | 0.67 | -0.256 (46) | -0.158 (58) | -0.146 (10) | -0.191 → -0.21 | — |
 | 2 | 2R target · stop@sweep (base) | 114 | 27.2% | -0.315 | -35.88 | 0.59 | -0.345 (46) | -0.251 (58) | -0.546 (10) | -0.344 → -0.249 | — |
 | 3 | 2R · no time exit (hold 6.5h) | 114 | 22.8% | -0.363 | -41.33 | 0.55 | -0.391 (46) | -0.309 (58) | -0.546 (10) | -0.373 → -0.339 | — |
-| 4 | FADE the setup (take opposite side) | 114 | 27.2% | -0.368 | -41.91 | 0.51 | -0.298 (46) | -0.34 (58) | -0.846 (10) | -0.409 → -0.275 | — |
-| 5 | 1R target · stop@sweep | 114 | 34.2% | -0.374 | -42.69 | 0.46 | -0.43 (46) | -0.266 (58) | -0.746 (10) | -0.364 → -0.398 | — |
+| 4 | 1R target · stop@sweep | 114 | 34.2% | -0.374 | -42.69 | 0.46 | -0.43 (46) | -0.266 (58) | -0.746 (10) | -0.364 → -0.398 | — |
+| 5 | FADE the setup (take opposite side) | 114 | 26.3% | -0.383 | -43.68 | 0.5 | -0.298 (46) | -0.371 (58) | -0.846 (10) | -0.409 → -0.325 | — |
 | 6 | 1.5R target · stop@sweep | 114 | 28.1% | -0.407 | -46.38 | 0.46 | -0.443 (46) | -0.337 (58) | -0.646 (10) | -0.426 → -0.364 | — |
 | 7 | 3R target · stop@sweep | 114 | 21.1% | -0.429 | -48.89 | 0.47 | -0.463 (46) | -0.347 (58) | -0.746 (10) | -0.327 → -0.659 | — |
 | 8 | 3R target · stop@gap edge | 253 | 18.2% | -0.405 | -102.42 | 0.56 | -0.492 (91) | -0.331 (89) | -0.386 (73) | -0.382 → -0.457 | — |

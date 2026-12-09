@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-08 20:49",
+ "generated_utc": "2026-12-09 05:36",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 34999,
+   "bars": 35043,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-08 15:35"
+   "last_ny": "2026-12-09 00:25"
   },
   {
    "contract": "CL",
-   "bars": 34826,
+   "bars": 34871,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-08 15:35"
+   "last_ny": "2026-12-09 00:25"
   },
   {
    "contract": "ES",
-   "bars": 34726,
+   "bars": 34770,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-08 15:35"
+   "last_ny": "2026-12-09 00:25"
   }
  ],
  "overall": {
@@ -2950,32 +2950,6 @@
    "robust": false
   },
   {
-   "id": "fade",
-   "label": "FADE the setup (take opposite side)",
-   "n": 114,
-   "win_rate": 27.2,
-   "avg_r": -0.368,
-   "total_r": -41.91,
-   "pf": 0.51,
-   "per_market": {
-    "NQ": {
-     "n": 46,
-     "avg_r": -0.298
-    },
-    "CL": {
-     "n": 10,
-     "avg_r": -0.846
-    },
-    "ES": {
-     "n": 58,
-     "avg_r": -0.34
-    }
-   },
-   "is_avg_r": -0.409,
-   "oos_avg_r": -0.275,
-   "robust": false
-  },
-  {
    "id": "t10-sweep",
    "label": "1R target \u00b7 stop@sweep",
    "n": 114,
@@ -2999,6 +2973,32 @@
    },
    "is_avg_r": -0.364,
    "oos_avg_r": -0.398,
+   "robust": false
+  },
+  {
+   "id": "fade",
+   "label": "FADE the setup (take opposite side)",
+   "n": 114,
+   "win_rate": 26.3,
+   "avg_r": -0.383,
+   "total_r": -43.68,
+   "pf": 0.5,
+   "per_market": {
+    "NQ": {
+     "n": 46,
+     "avg_r": -0.298
+    },
+    "CL": {
+     "n": 10,
+     "avg_r": -0.846
+    },
+    "ES": {
+     "n": 58,
+     "avg_r": -0.371
+    }
+   },
+   "is_avg_r": -0.409,
+   "oos_avg_r": -0.325,
    "robust": false
   },
   {
