@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-10 08:46 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 35405 bars, 2026-06-08 → 2026-12-10; CL: 35234 bars, 2026-06-09 → 2026-12-10; ES: 35132 bars, 2026-06-09 → 2026-12-10
+**Last updated:** 2026-12-10 09:20 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 35411 bars, 2026-06-08 → 2026-12-10; CL: 35240 bars, 2026-06-09 → 2026-12-10; ES: 35138 bars, 2026-06-09 → 2026-12-10
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -33,7 +33,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 | Market | Trades | Win % | Avg R | Total R | Profit factor (R) | Net $ (1 contract) |
 |---|---|---|---|---|---|---|
 | NQ | 47 | 27.7% | -0.27 | -12.55 | 0.62 | −$5,995 |
-| CL | 10 | 20.0% | -0.4 | -4.0 | 0.5 | −$370 |
+| CL | 11 | 18.2% | -0.45 | -5.0 | 0.44 | −$530 |
 | ES | 59 | 28.8% | -0.22 | -12.93 | 0.68 | −$2,202 |
 
 ## Old vs New — the retro comparison
@@ -42,7 +42,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
-| OLD — base spec · all markets · all windows | 116 | 27.6% | -0.307 | -35.56 | 0.59 | -0.362 → -0.178 |
+| OLD — base spec · all markets · all windows | 117 | 27.4% | -0.313 | -36.63 | 0.59 | -0.362 → -0.203 |
 | NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 91 | 44.0% | -0.063 | -5.77 | 0.89 | 0.099 → -0.428 |
 
 ## System Lab — which variant is most profitable?
@@ -51,13 +51,13 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 
 | Rank | Variant | Trades | Win % | Avg R | Total R | PF | NQ avg R | ES avg R | CL avg R | IS → OOS | Robust |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2R · breakeven stop after +1R | 116 | 23.3% | -0.182 | -21.11 | 0.69 | -0.222 (47) | -0.156 (59) | -0.146 (10) | -0.189 → -0.167 | — |
-| 2 | 2R target · stop@sweep (base) | 116 | 27.6% | -0.307 | -35.56 | 0.59 | -0.309 (47) | -0.264 (59) | -0.546 (10) | -0.352 → -0.205 | — |
-| 3 | 1R target · stop@sweep | 116 | 35.3% | -0.351 | -40.73 | 0.49 | -0.4 (47) | -0.245 (59) | -0.746 (10) | -0.347 → -0.36 | — |
-| 4 | 2R · no time exit (hold 6.5h) | 116 | 22.4% | -0.374 | -43.38 | 0.54 | -0.404 (47) | -0.321 (59) | -0.546 (10) | -0.381 → -0.358 | — |
-| 5 | FADE the setup (take opposite side) | 116 | 25.9% | -0.394 | -45.72 | 0.49 | -0.313 (47) | -0.382 (59) | -0.846 (10) | -0.416 → -0.345 | — |
-| 6 | 1.5R target · stop@sweep | 116 | 28.4% | -0.396 | -45.92 | 0.48 | -0.402 (47) | -0.349 (59) | -0.646 (10) | -0.433 → -0.313 | — |
-| 7 | 3R target · stop@sweep | 116 | 21.6% | -0.419 | -48.57 | 0.48 | -0.424 (47) | -0.359 (59) | -0.746 (10) | -0.336 → -0.603 | — |
+| 1 | 2R · breakeven stop after +1R | 117 | 23.1% | -0.19 | -22.17 | 0.68 | -0.222 (47) | -0.156 (59) | -0.23 (11) | -0.189 → -0.192 | — |
+| 2 | 2R target · stop@sweep (base) | 117 | 27.4% | -0.313 | -36.63 | 0.59 | -0.309 (47) | -0.264 (59) | -0.593 (11) | -0.352 → -0.229 | — |
+| 3 | 1R target · stop@sweep | 117 | 35.0% | -0.357 | -41.8 | 0.48 | -0.4 (47) | -0.245 (59) | -0.775 (11) | -0.347 → -0.379 | — |
+| 4 | FADE the setup (take opposite side) | 117 | 26.5% | -0.374 | -43.79 | 0.51 | -0.313 (47) | -0.382 (59) | -0.593 (11) | -0.416 → -0.283 | — |
+| 5 | 2R · no time exit (hold 6.5h) | 117 | 22.2% | -0.38 | -44.45 | 0.54 | -0.404 (47) | -0.321 (59) | -0.593 (11) | -0.381 → -0.377 | — |
+| 6 | 1.5R target · stop@sweep | 117 | 28.2% | -0.402 | -46.99 | 0.47 | -0.402 (47) | -0.349 (59) | -0.684 (11) | -0.433 → -0.333 | — |
+| 7 | 3R target · stop@sweep | 117 | 21.4% | -0.424 | -49.64 | 0.48 | -0.424 (47) | -0.359 (59) | -0.775 (11) | -0.336 → -0.616 | — |
 | 8 | 3R target · stop@gap edge | 256 | 18.0% | -0.413 | -105.63 | 0.55 | -0.503 (93) | -0.34 (90) | -0.386 (73) | -0.391 → -0.463 | — |
 | 9 | 1.5R target · stop@gap edge | 256 | 25.4% | -0.487 | -124.55 | 0.42 | -0.595 (93) | -0.5 (90) | -0.332 (73) | -0.493 → -0.471 | — |
 | 10 | 2R target · stop@gap edge | 256 | 20.7% | -0.5 | -128.05 | 0.44 | -0.589 (93) | -0.411 (90) | -0.496 (73) | -0.536 → -0.42 | — |
@@ -76,9 +76,9 @@ Crude oil's liquidity clock differs from equity indices, so the same sweep→FVG
 | 5 | NYMEX open 9-10a · 2R | 2 | 0.0% | -1.083 | -2.17 | 0.0 | -1.083 → -1.083 | — |
 | 6 | Pre-settle 1:30-2:30p · 2R | 5 | 20.0% | -0.501 | -2.5 | 0.43 | -1.11 → 0.413 | — |
 | 7 | Midday 12-1p · 1R | 4 | 25.0% | -0.651 | -2.6 | 0.26 | -1.225 → -0.077 | — |
-| 8 | Brent/London 3-4a · 1R | 3 | 0.0% | -1.207 | -3.62 | 0.0 | -1.281 → -1.059 | — |
-| 9 | Brent/London 3-4a · 2R | 3 | 0.0% | -1.207 | -3.62 | 0.0 | -1.281 → -1.059 | — |
-| 10 | Midday 12-1p · 2R | 4 | 0.0% | -1.151 | -4.6 | 0.0 | -1.225 → -1.077 | — |
+| 8 | Midday 12-1p · 2R | 4 | 0.0% | -1.151 | -4.6 | 0.0 | -1.225 → -1.077 | — |
+| 9 | Brent/London 3-4a · 1R | 4 | 0.0% | -1.172 | -4.69 | 0.0 | -1.281 → -1.063 | — |
+| 10 | Brent/London 3-4a · 2R | 4 | 0.0% | -1.172 | -4.69 | 0.0 | -1.281 → -1.063 | — |
 
 ## Walk-Forward Verdict — the honest number
 
@@ -86,7 +86,7 @@ Simulation of adaptive re-optimization with **zero hindsight**: every 14 days, t
 
 | Trades | Win % | Avg R | **Total R** | PF | At 2× costs | Specs churned |
 |---|---|---|---|---|---|---|
-| 40 | 27.5% | -0.236 | **-9.45** | 0.6 | -11.01 | 10 distinct specs |
+| 40 | 27.5% | -0.236 | **-9.45** | 0.6 | -11.01 | 11 distinct specs |
 
 **Reading:** negative or flat walk-forward means the re-optimization process itself has no demonstrated edge — each period's 'best' specs did not stay best. High spec churn reinforces it: a real edge picks the same specs repeatedly; noise picks new ones each time.
 
