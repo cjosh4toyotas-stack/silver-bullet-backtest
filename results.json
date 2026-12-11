@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11 14:19",
+ "generated_utc": "2026-12-11 14:43",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 35746,
+   "bars": 35751,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-11 09:05"
+   "last_ny": "2026-12-11 09:30"
   },
   {
    "contract": "CL",
-   "bars": 35576,
+   "bars": 35581,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-11 09:05"
+   "last_ny": "2026-12-11 09:30"
   },
   {
    "contract": "ES",
-   "bars": 35473,
+   "bars": 35478,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-11 09:05"
+   "last_ny": "2026-12-11 09:30"
   }
  ],
  "overall": {
@@ -3179,7 +3179,7 @@
    "n": 260,
    "win_rate": 17.7,
    "avg_r": -0.422,
-   "total_r": -109.71,
+   "total_r": -109.65,
    "pf": 0.54,
    "per_market": {
     "NQ": {
@@ -3192,11 +3192,11 @@
     },
     "ES": {
      "n": 92,
-     "avg_r": -0.355
+     "avg_r": -0.354
     }
    },
    "is_avg_r": -0.402,
-   "oos_avg_r": -0.467,
+   "oos_avg_r": -0.466,
    "robust": false
   },
   {
@@ -3891,13 +3891,13 @@
   },
   "new": {
    "label": "NEW v3 (sel. Sep 19) \u2014 NQ midday\u00b71R \u00b7 ES open+pre-settle\u00b71R & London\u00b72R \u00b7 CL not traded",
-   "n": 92,
-   "win_rate": 43.5,
-   "avg_r": -0.075,
-   "total_r": -6.91,
-   "pf": 0.87,
-   "is_avg_r": 0.081,
-   "oos_avg_r": -0.432,
+   "n": 93,
+   "win_rate": 43.0,
+   "avg_r": -0.086,
+   "total_r": -7.99,
+   "pf": 0.85,
+   "is_avg_r": 0.094,
+   "oos_avg_r": -0.504,
    "curve": [
     {
      "day": "2026-06-09",
@@ -4266,6 +4266,10 @@
     {
      "day": "2026-12-11",
      "cum_r": -6.91
+    },
+    {
+     "day": "2026-12-11",
+     "cum_r": -8.0
     }
    ]
   }
@@ -9645,6 +9649,30 @@
      "r": -1.0,
      "r_net": -1.133,
      "dollars": -85.0
+    },
+    {
+     "market": "ES",
+     "contract": "ES",
+     "day": "2026-12-11",
+     "window": "NYMEX open 9-10a",
+     "bias": "bull",
+     "sweep_time": "2026-12-11 08:45",
+     "sweep_px": 7044.5,
+     "fvg_time": "2026-12-11 09:15",
+     "gap_far": 7045.25,
+     "gap_near": 7046.5,
+     "entry_time": "2026-12-11 09:25",
+     "exit_time": "2026-12-11 09:25",
+     "entry": 7046.5,
+     "stop": 7044.25,
+     "target": 7048.75,
+     "risk_pts": 2.25,
+     "outcome": "stop",
+     "exit": 7044.25,
+     "pts": -2.25,
+     "r": -1.0,
+     "r_net": -1.089,
+     "dollars": -122.5
     }
    ]
   },
@@ -12428,11 +12456,11 @@
      "target": 7848.75,
      "risk_pts": 4.75,
      "outcome": "time",
-     "exit": 7850.75,
-     "pts": 7.5,
-     "r": 1.58,
-     "r_net": 1.537,
-     "dollars": 365.0
+     "exit": 7850.5,
+     "pts": 7.75,
+     "r": 1.63,
+     "r_net": 1.589,
+     "dollars": 377.5
     },
     {
      "market": "ES",
@@ -12788,11 +12816,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.0,
-     "pts": 14.75,
-     "r": 0.84,
-     "r_net": 0.831,
-     "dollars": 727.5
+     "exit": 7718.5,
+     "pts": 15.25,
+     "r": 0.87,
+     "r_net": 0.86,
+     "dollars": 752.5
     },
     {
      "market": "ES",
@@ -13657,6 +13685,30 @@
      "r": -1.0,
      "r_net": -1.073,
      "dollars": -147.5
+    },
+    {
+     "market": "ES",
+     "contract": "ES",
+     "day": "2026-12-11",
+     "window": "NYMEX open 9-10a",
+     "bias": "bull",
+     "sweep_time": "2026-12-11 08:45",
+     "sweep_px": 7044.5,
+     "fvg_time": "2026-12-11 09:15",
+     "gap_far": 7045.25,
+     "gap_near": 7046.5,
+     "entry_time": "2026-12-11 09:25",
+     "exit_time": "2026-12-11 09:25",
+     "entry": 7046.5,
+     "stop": 7044.25,
+     "target": 7053.25,
+     "risk_pts": 2.25,
+     "outcome": "stop",
+     "exit": 7044.25,
+     "pts": -2.25,
+     "r": -1.0,
+     "r_net": -1.089,
+     "dollars": -122.5
     }
    ],
    "NQ": [

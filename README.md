@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-11 14:19 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 35746 bars, 2026-06-08 → 2026-12-11; CL: 35576 bars, 2026-06-09 → 2026-12-11; ES: 35473 bars, 2026-06-09 → 2026-12-11
+**Last updated:** 2026-12-11 14:43 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 35751 bars, 2026-06-08 → 2026-12-11; CL: 35581 bars, 2026-06-09 → 2026-12-11; ES: 35478 bars, 2026-06-09 → 2026-12-11
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -43,7 +43,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
 | OLD — base spec · all markets · all windows | 119 | 26.9% | -0.326 | -38.77 | 0.57 | -0.342 → -0.289 |
-| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 92 | 43.5% | -0.075 | -6.91 | 0.87 | 0.081 → -0.432 |
+| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 93 | 43.0% | -0.086 | -7.99 | 0.85 | 0.094 → -0.504 |
 
 ## System Lab — which variant is most profitable?
 
@@ -58,7 +58,7 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 | 5 | 2R · no time exit (hold 6.5h) | 119 | 21.8% | -0.391 | -46.59 | 0.52 | -0.416 (48) | -0.335 (60) | -0.593 (11) | -0.352 → -0.479 | — |
 | 6 | 1.5R target · stop@sweep | 119 | 27.7% | -0.413 | -49.13 | 0.46 | -0.415 (48) | -0.362 (60) | -0.684 (11) | -0.398 → -0.446 | — |
 | 7 | 3R target · stop@sweep | 119 | 21.0% | -0.435 | -51.78 | 0.47 | -0.436 (48) | -0.372 (60) | -0.775 (11) | -0.333 → -0.661 | — |
-| 8 | 3R target · stop@gap edge | 260 | 17.7% | -0.422 | -109.71 | 0.54 | -0.514 (95) | -0.355 (92) | -0.386 (73) | -0.402 → -0.467 | — |
+| 8 | 3R target · stop@gap edge | 260 | 17.7% | -0.422 | -109.65 | 0.54 | -0.514 (95) | -0.354 (92) | -0.386 (73) | -0.402 → -0.466 | — |
 | 9 | 1.5R target · stop@gap edge | 260 | 25.4% | -0.485 | -126.13 | 0.43 | -0.577 (95) | -0.512 (92) | -0.332 (73) | -0.503 → -0.443 | — |
 | 10 | 2R target · stop@gap edge | 260 | 20.8% | -0.497 | -129.13 | 0.44 | -0.567 (95) | -0.425 (92) | -0.496 (73) | -0.545 → -0.386 | — |
 | 11 | 1R target · stop@gap edge | 260 | 27.3% | -0.574 | -149.13 | 0.3 | -0.683 (95) | -0.544 (92) | -0.469 (73) | -0.595 → -0.526 | — |
