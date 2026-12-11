@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11 06:53",
+ "generated_utc": "2026-12-11 07:20",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 35652,
+   "bars": 35658,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-11 01:40"
+   "last_ny": "2026-12-11 02:10"
   },
   {
    "contract": "CL",
-   "bars": 35482,
+   "bars": 35488,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-11 01:40"
+   "last_ny": "2026-12-11 02:10"
   },
   {
    "contract": "ES",
-   "bars": 35379,
+   "bars": 35385,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-11 01:40"
+   "last_ny": "2026-12-11 02:10"
   }
  ],
  "overall": {
@@ -3155,7 +3155,7 @@
    "n": 258,
    "win_rate": 17.8,
    "avg_r": -0.417,
-   "total_r": -107.68,
+   "total_r": -107.61,
    "pf": 0.55,
    "per_market": {
     "NQ": {
@@ -3168,11 +3168,11 @@
     },
     "ES": {
      "n": 91,
-     "avg_r": -0.348
+     "avg_r": -0.347
     }
    },
    "is_avg_r": -0.394,
-   "oos_avg_r": -0.47,
+   "oos_avg_r": -0.469,
    "robust": false
   },
   {
@@ -12348,11 +12348,11 @@
      "target": 7848.75,
      "risk_pts": 4.75,
      "outcome": "time",
-     "exit": 7850.75,
-     "pts": 7.5,
-     "r": 1.58,
-     "r_net": 1.537,
-     "dollars": 365.0
+     "exit": 7850.5,
+     "pts": 7.75,
+     "r": 1.63,
+     "r_net": 1.589,
+     "dollars": 377.5
     },
     {
      "market": "ES",
@@ -12708,11 +12708,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.0,
-     "pts": 14.75,
-     "r": 0.84,
-     "r_net": 0.831,
-     "dollars": 727.5
+     "exit": 7718.5,
+     "pts": 15.25,
+     "r": 0.87,
+     "r_net": 0.86,
+     "dollars": 752.5
     },
     {
      "market": "ES",
