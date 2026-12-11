@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11 19:40",
+ "generated_utc": "2026-12-11 20:17",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 35811,
+   "bars": 35818,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-11 14:30"
+   "last_ny": "2026-12-11 15:05"
   },
   {
    "contract": "CL",
-   "bars": 35641,
+   "bars": 35648,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-11 14:30"
+   "last_ny": "2026-12-11 15:05"
   },
   {
    "contract": "ES",
-   "bars": 35538,
+   "bars": 35545,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-11 14:30"
+   "last_ny": "2026-12-11 15:05"
   }
  ],
  "overall": {
@@ -3176,10 +3176,10 @@
   {
    "id": "t30-gap",
    "label": "3R target \u00b7 stop@gap edge",
-   "n": 260,
-   "win_rate": 17.7,
-   "avg_r": -0.422,
-   "total_r": -109.71,
+   "n": 261,
+   "win_rate": 17.6,
+   "avg_r": -0.425,
+   "total_r": -110.92,
    "pf": 0.54,
    "per_market": {
     "NQ": {
@@ -3191,22 +3191,22 @@
      "avg_r": -0.386
     },
     "ES": {
-     "n": 92,
-     "avg_r": -0.355
+     "n": 93,
+     "avg_r": -0.364
     }
    },
-   "is_avg_r": -0.402,
-   "oos_avg_r": -0.467,
+   "is_avg_r": -0.384,
+   "oos_avg_r": -0.519,
    "robust": false
   },
   {
    "id": "t15-gap",
    "label": "1.5R target \u00b7 stop@gap edge",
-   "n": 260,
-   "win_rate": 25.4,
-   "avg_r": -0.485,
-   "total_r": -126.13,
-   "pf": 0.43,
+   "n": 261,
+   "win_rate": 25.3,
+   "avg_r": -0.488,
+   "total_r": -127.4,
+   "pf": 0.42,
    "per_market": {
     "NQ": {
      "n": 95,
@@ -3217,21 +3217,21 @@
      "avg_r": -0.332
     },
     "ES": {
-     "n": 92,
-     "avg_r": -0.512
+     "n": 93,
+     "avg_r": -0.52
     }
    },
-   "is_avg_r": -0.503,
-   "oos_avg_r": -0.443,
+   "is_avg_r": -0.493,
+   "oos_avg_r": -0.477,
    "robust": false
   },
   {
    "id": "t20-gap",
    "label": "2R target \u00b7 stop@gap edge",
-   "n": 260,
-   "win_rate": 20.8,
-   "avg_r": -0.497,
-   "total_r": -129.13,
+   "n": 261,
+   "win_rate": 20.7,
+   "avg_r": -0.5,
+   "total_r": -130.4,
    "pf": 0.44,
    "per_market": {
     "NQ": {
@@ -3243,21 +3243,21 @@
      "avg_r": -0.496
     },
     "ES": {
-     "n": 92,
-     "avg_r": -0.425
+     "n": 93,
+     "avg_r": -0.434
     }
    },
-   "is_avg_r": -0.545,
-   "oos_avg_r": -0.386,
+   "is_avg_r": -0.531,
+   "oos_avg_r": -0.427,
    "robust": false
   },
   {
    "id": "t10-gap",
    "label": "1R target \u00b7 stop@gap edge",
-   "n": 260,
-   "win_rate": 27.3,
-   "avg_r": -0.574,
-   "total_r": -149.13,
+   "n": 261,
+   "win_rate": 27.2,
+   "avg_r": -0.576,
+   "total_r": -150.4,
    "pf": 0.3,
    "per_market": {
     "NQ": {
@@ -3269,12 +3269,12 @@
      "avg_r": -0.469
     },
     "ES": {
-     "n": 92,
-     "avg_r": -0.544
+     "n": 93,
+     "avg_r": -0.552
     }
    },
-   "is_avg_r": -0.595,
-   "oos_avg_r": -0.526,
+   "is_avg_r": -0.586,
+   "oos_avg_r": -0.553,
    "robust": false
   }
  ],
@@ -12456,11 +12456,11 @@
      "target": 7848.75,
      "risk_pts": 4.75,
      "outcome": "time",
-     "exit": 7850.75,
-     "pts": 7.5,
-     "r": 1.58,
-     "r_net": 1.537,
-     "dollars": 365.0
+     "exit": 7850.5,
+     "pts": 7.75,
+     "r": 1.63,
+     "r_net": 1.589,
+     "dollars": 377.5
     },
     {
      "market": "ES",
@@ -12816,11 +12816,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.0,
-     "pts": 14.75,
-     "r": 0.84,
-     "r_net": 0.831,
-     "dollars": 727.5
+     "exit": 7718.5,
+     "pts": 15.25,
+     "r": 0.87,
+     "r_net": 0.86,
+     "dollars": 752.5
     },
     {
      "market": "ES",
