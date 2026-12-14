@@ -13,3 +13,4 @@ date,proxy,window,qty,entry,exit,outcome,pts,dollars,exposure,note
 2026-12-11,VOO,Overnight close->open,88,648.63,,overnight-open,,,0.57,rv20 26.2%
 2026-12-11,VOO,Overnight close->open,90,647.29,646.25,overnight,-1.04,-93.4,,
 2026-12-14,VOO,Overnight close->open,88,648.64,649.89,overnight,1.25,109.96,,
+2026-12-14,VOO,Overnight close->open,89,642.24,,overnight-open,,,0.57,rv20 26.2%
