@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-15 12:48 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 36278 bars, 2026-06-08 → 2026-12-15; CL: 36109 bars, 2026-06-09 → 2026-12-15; ES: 36005 bars, 2026-06-09 → 2026-12-15
+**Last updated:** 2026-12-15 13:18 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 36284 bars, 2026-06-08 → 2026-12-15; CL: 36115 bars, 2026-06-09 → 2026-12-15; ES: 36011 bars, 2026-06-09 → 2026-12-15
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
