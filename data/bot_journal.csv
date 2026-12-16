@@ -119,3 +119,4 @@ date,proxy,market,window,bias,qty,entry,stop,target,exit,outcome,pts,r,dollars
 2026-12-11,SPY,ES,Pre-market 8-9a,bull,,703.88,703.5,705.02,,skip-stop-too-tight,,,
 2026-12-14,SPY,ES,Pre-market 8-9a,bull,,707.08,706.12,709.96,,signal,,,
 2026-12-15,SPY,ES,Pre-market 8-9a,bear,,703.53,703.65,703.17,,skip-stop-too-tight,,,
+2026-12-16,SPY,ES,London 3-4a,bear,,693.11,693.26,692.66,,skip-stop-too-tight,,,
