@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-16 14:40 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 36577 bars, 2026-06-08 → 2026-12-16; CL: 36409 bars, 2026-06-09 → 2026-12-16; ES: 36304 bars, 2026-06-09 → 2026-12-16
+**Last updated:** 2026-12-16 15:12 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 36583 bars, 2026-06-08 → 2026-12-16; CL: 36415 bars, 2026-06-09 → 2026-12-16; ES: 36310 bars, 2026-06-09 → 2026-12-16
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -58,10 +58,10 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 | 5 | 2R · no time exit (hold 6.5h) | 120 | 21.7% | -0.397 | -47.6 | 0.52 | -0.429 (49) | -0.335 (60) | -0.593 (11) | -0.36 → -0.479 | — |
 | 6 | 1.5R target · stop@sweep | 120 | 27.5% | -0.418 | -50.14 | 0.45 | -0.427 (49) | -0.362 (60) | -0.684 (11) | -0.406 → -0.445 | — |
 | 7 | 3R target · stop@sweep | 120 | 20.8% | -0.44 | -52.79 | 0.46 | -0.448 (49) | -0.372 (60) | -0.775 (11) | -0.342 → -0.661 | — |
-| 8 | 3R target · stop@gap edge | 265 | 18.5% | -0.39 | -103.45 | 0.57 | -0.525 (97) | -0.321 (93) | -0.302 (75) | -0.37 → -0.437 | — |
-| 9 | 1.5R target · stop@gap edge | 265 | 26.0% | -0.469 | -124.37 | 0.44 | -0.587 (97) | -0.492 (93) | -0.288 (75) | -0.485 → -0.433 | — |
-| 10 | 2R target · stop@gap edge | 265 | 21.5% | -0.475 | -125.87 | 0.46 | -0.577 (97) | -0.401 (93) | -0.435 (75) | -0.521 → -0.371 | — |
-| 11 | 1R target · stop@gap edge | 265 | 27.9% | -0.562 | -148.87 | 0.31 | -0.69 (97) | -0.53 (93) | -0.435 (75) | -0.581 → -0.519 | — |
+| 8 | 3R target · stop@gap edge | 265 | 18.1% | -0.405 | -107.45 | 0.56 | -0.525 (97) | -0.364 (93) | -0.302 (75) | -0.37 → -0.487 | — |
+| 9 | 1.5R target · stop@gap edge | 265 | 25.7% | -0.479 | -126.94 | 0.43 | -0.587 (97) | -0.52 (93) | -0.288 (75) | -0.485 → -0.464 | — |
+| 10 | 2R target · stop@gap edge | 265 | 21.1% | -0.487 | -128.94 | 0.45 | -0.577 (97) | -0.434 (93) | -0.435 (75) | -0.521 → -0.409 | — |
+| 11 | 1R target · stop@gap edge | 265 | 27.5% | -0.57 | -150.94 | 0.31 | -0.69 (97) | -0.552 (93) | -0.435 (75) | -0.581 → -0.544 | — |
 
 ## Oil Lab — a Silver Bullet restructured for CL
 
