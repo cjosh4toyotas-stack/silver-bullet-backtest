@@ -2,6 +2,12 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.12 (2026-12-16): INVERSE LOG (no trading change). Every real fill is also
+scored in the opposite direction, after the fact, from IBKR 1-min bars, next
+to the same fill scored straight. See bot/inverse_shadow.py. It places no
+orders, and any error in it is logged and ignored. Results:
+data/inverse_journal.csv and data/inverse_scoreboard.md.
+
 v4.11.1 (2026-12-07): OVERNIGHT LEG FIXED - it never actually held
 overnight. Two defects, both visible in data/overnight_journal.csv (12/4
 and 12/7: bought 15:57, sold 20 seconds later, +$24; 12/7 twice):
@@ -239,6 +245,12 @@ except ImportError:
         from ib_insync import IB, Stock, LimitOrder, StopOrder, StopLimitOrder, MarketOrder, util
     except ImportError:
         sys.exit("Install the API library first:  pip3 install ib_async")
+
+try:
+    import inverse_shadow            # v4.12: log only, never required to trade
+except Exception as _e:
+    inverse_shadow = None
+    print(f"inverse log unavailable: {_e}", flush=True)
 
 NY = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1355,6 +1367,13 @@ def main():
             if filled > 0 and m.get("fill_time") is None:
                 m["fill_time"] = now
                 log(f"FILLED {m['symbol']} {m['window']} x{filled}")
+                if inverse_shadow:
+                    try:
+                        inverse_shadow.record_fill(
+                            m, tr.orderStatus.avgFillPrice or m["entry_px"],
+                            now, block_end)
+                    except Exception as e:
+                        log(f"inverse log: fill not recorded: {e}")
             if not m.get("fill_time"):
                 continue
             entry_px = tr.orderStatus.avgFillPrice or m["entry_px"]
@@ -1626,6 +1645,12 @@ def main():
     # v4.7.3: the journal must carry every dollar the account realized today
     if not dry:
         reconcile_fills(ib, datetime.now(NY).date())
+        if inverse_shadow:
+            try:
+                inverse_shadow.resolve(
+                    ib, lambda s: Stock(s, "SMART", "USD", primaryExchange="ARCA"), log)
+            except Exception as e:
+                log(f"inverse log: scoring failed: {e}")
     ib.disconnect()
 
 

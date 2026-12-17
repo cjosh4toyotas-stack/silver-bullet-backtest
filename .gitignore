@@ -3,3 +3,4 @@ __pycache__/
 bot/sb_bot.log
 bot/sb_bot_journal.csv
 bot/STOP
+bot/sb_inverse_journal.csv

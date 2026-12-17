@@ -241,11 +241,21 @@ jobs:
                 | grep -v '^date,' | sort -u >> /tmp/oj.csv || true
               cp /tmp/oj.csv data/overnight_journal.csv
             fi
+            # 2026-12-16: straight-vs-inverse log (no orders). Never blocks the
+            # journal commit.
+            if [ -f bot/sb_inverse_journal.csv ]; then
+              head -1 bot/sb_inverse_journal.csv > /tmp/ij.csv
+              tail -n +2 -q data/inverse_journal.csv bot/sb_inverse_journal.csv 2>/dev/null \
+                | grep -v '^fill_utc,' | sort -u >> /tmp/ij.csv || true
+              cp /tmp/ij.csv data/inverse_journal.csv
+            fi
+            python3 bot/inverse_shadow.py --scoreboard || true
             if [ "$NOOP" = false ] && [ -s /tmp/status.json ]; then
               cp /tmp/status.json data/bot_status.json
             fi
             git add data/bot_journal.csv data/bot_status.json 2>/dev/null || true
             git add data/overnight_journal.csv 2>/dev/null || true
+            git add data/inverse_journal.csv data/inverse_scoreboard.md 2>/dev/null || true
             if git diff --cached --quiet; then echo "nothing to commit"; break; fi
             git commit -q -m "bot: status/journal update"
             git push -q origin HEAD:main && break
