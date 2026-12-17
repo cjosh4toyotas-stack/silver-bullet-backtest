@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17 09:14",
+ "generated_utc": "2026-12-17 09:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 36786,
+   "bars": 36792,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-17 04:00"
+   "last_ny": "2026-12-17 04:30"
   },
   {
    "contract": "CL",
-   "bars": 36619,
+   "bars": 36625,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-17 04:00"
+   "last_ny": "2026-12-17 04:30"
   },
   {
    "contract": "ES",
-   "bars": 36513,
+   "bars": 36519,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-17 04:00"
+   "last_ny": "2026-12-17 04:30"
   }
  ],
  "overall": {
@@ -32,14 +32,14 @@
   "n": 50,
   "wins": 14,
   "win_rate": 28.0,
-  "total_pts": -334.25,
-  "total_dollars": -7185.0,
-  "avg_dollars": -143.7,
-  "profit_factor": 0.64,
+  "total_pts": -256.5,
+  "total_dollars": -5630.0,
+  "avg_dollars": -112.6,
+  "profit_factor": 0.72,
   "max_drawdown_dollars": 8940.0,
   "stops": 35,
-  "targets": 9,
-  "time_exits": 6
+  "targets": 10,
+  "time_exits": 5
  },
  "by_window": [
   {
@@ -47,14 +47,14 @@
    "n": 29,
    "wins": 11,
    "win_rate": 37.9,
-   "total_pts": 43.25,
-   "total_dollars": 575.0,
-   "avg_dollars": 19.83,
-   "profit_factor": 1.06,
+   "total_pts": 121.0,
+   "total_dollars": 2130.0,
+   "avg_dollars": 73.45,
+   "profit_factor": 1.21,
    "max_drawdown_dollars": 4465.0,
    "stops": 17,
-   "targets": 8,
-   "time_exits": 4
+   "targets": 9,
+   "time_exits": 3
   },
   {
    "label": "AM 10-11am",
@@ -1274,17 +1274,17 @@
    "gap_far": 26840.5,
    "gap_near": 26862.5,
    "entry_time": "2026-12-17 03:25",
-   "exit_time": "2026-12-17 04:00",
+   "exit_time": "2026-12-17 04:25",
    "entry": 26862.5,
    "stop": 26803.0,
    "target": 26981.5,
    "risk_pts": 59.5,
-   "outcome": "time",
-   "exit": 26903.75,
-   "pts": 41.25,
-   "r": 0.69,
-   "r_net": 0.685,
-   "dollars": 815.0
+   "outcome": "target",
+   "exit": 26981.5,
+   "pts": 119.0,
+   "r": 2.0,
+   "r_net": 1.992,
+   "dollars": 2370.0
   }
  ],
  "markets": [
@@ -1293,13 +1293,13 @@
    "n": 50,
    "wins": 14,
    "win_rate": 28.0,
-   "total_r": -13.86,
-   "avg_r": -0.28,
-   "profit_factor_r": 0.61,
-   "total_dollars": -7185.0,
-   "targets": 9,
+   "total_r": -12.55,
+   "avg_r": -0.25,
+   "profit_factor_r": 0.65,
+   "total_dollars": -5630.0,
+   "targets": 10,
    "stops": 35,
-   "time_exits": 6
+   "time_exits": 5
   },
   {
    "market": "CL",
@@ -3044,13 +3044,13 @@
    "label": "2R \u00b7 breakeven stop after +1R",
    "n": 121,
    "win_rate": 23.1,
-   "avg_r": -0.195,
-   "total_r": -23.64,
-   "pf": 0.67,
+   "avg_r": -0.185,
+   "total_r": -22.33,
+   "pf": 0.68,
    "per_market": {
     "NQ": {
      "n": 50,
-     "avg_r": -0.216
+     "avg_r": -0.189
     },
     "CL": {
      "n": 11,
@@ -3062,7 +3062,7 @@
     }
    },
    "is_avg_r": -0.174,
-   "oos_avg_r": -0.244,
+   "oos_avg_r": -0.209,
    "robust": false
   },
   {
@@ -3070,13 +3070,13 @@
    "label": "2R target \u00b7 stop@sweep (base)",
    "n": 121,
    "win_rate": 27.3,
-   "avg_r": -0.323,
-   "total_r": -39.1,
-   "pf": 0.57,
+   "avg_r": -0.312,
+   "total_r": -37.79,
+   "pf": 0.59,
    "per_market": {
     "NQ": {
      "n": 50,
-     "avg_r": -0.317
+     "avg_r": -0.291
     },
     "CL": {
      "n": 11,
@@ -3088,7 +3088,7 @@
     }
    },
    "is_avg_r": -0.33,
-   "oos_avg_r": -0.308,
+   "oos_avg_r": -0.273,
    "robust": false
   },
   {
@@ -3148,13 +3148,13 @@
    "label": "2R \u00b7 no time exit (hold 6.5h)",
    "n": 121,
    "win_rate": 22.3,
-   "avg_r": -0.388,
-   "total_r": -46.91,
-   "pf": 0.53,
+   "avg_r": -0.377,
+   "total_r": -45.61,
+   "pf": 0.54,
    "per_market": {
     "NQ": {
      "n": 50,
-     "avg_r": -0.406
+     "avg_r": -0.38
     },
     "CL": {
      "n": 11,
@@ -3166,7 +3166,7 @@
     }
    },
    "is_avg_r": -0.368,
-   "oos_avg_r": -0.433,
+   "oos_avg_r": -0.397,
    "robust": false
   },
   {
@@ -3174,13 +3174,13 @@
    "label": "1.5R target \u00b7 stop@sweep",
    "n": 121,
    "win_rate": 28.1,
-   "avg_r": -0.409,
-   "total_r": -49.46,
-   "pf": 0.46,
+   "avg_r": -0.402,
+   "total_r": -48.65,
+   "pf": 0.47,
    "per_market": {
     "NQ": {
      "n": 50,
-     "avg_r": -0.405
+     "avg_r": -0.388
     },
     "CL": {
      "n": 11,
@@ -3192,7 +3192,7 @@
     }
    },
    "is_avg_r": -0.413,
-   "oos_avg_r": -0.399,
+   "oos_avg_r": -0.377,
    "robust": false
   },
   {
@@ -3200,13 +3200,13 @@
    "label": "3R target \u00b7 stop@sweep",
    "n": 121,
    "win_rate": 21.5,
-   "avg_r": -0.431,
-   "total_r": -52.11,
-   "pf": 0.47,
+   "avg_r": -0.419,
+   "total_r": -50.67,
+   "pf": 0.48,
    "per_market": {
     "NQ": {
      "n": 50,
-     "avg_r": -0.425
+     "avg_r": -0.397
     },
     "CL": {
      "n": 11,
@@ -3218,7 +3218,7 @@
     }
    },
    "is_avg_r": -0.35,
-   "oos_avg_r": -0.614,
+   "oos_avg_r": -0.576,
    "robust": false
   },
   {
@@ -3226,13 +3226,13 @@
    "label": "3R target \u00b7 stop@gap edge",
    "n": 268,
    "win_rate": 18.7,
-   "avg_r": -0.387,
-   "total_r": -103.67,
+   "avg_r": -0.383,
+   "total_r": -102.52,
    "pf": 0.58,
    "per_market": {
     "NQ": {
      "n": 99,
-     "avg_r": -0.507
+     "avg_r": -0.495
     },
     "CL": {
      "n": 75,
@@ -3244,7 +3244,7 @@
     }
    },
    "is_avg_r": -0.359,
-   "oos_avg_r": -0.45,
+   "oos_avg_r": -0.436,
    "robust": false
   },
   {
@@ -3453,11 +3453,11 @@
    "label": "OLD \u2014 base spec \u00b7 all markets \u00b7 all windows",
    "n": 121,
    "win_rate": 27.3,
-   "avg_r": -0.323,
-   "total_r": -39.1,
-   "pf": 0.57,
+   "avg_r": -0.312,
+   "total_r": -37.79,
+   "pf": 0.59,
    "is_avg_r": -0.35,
-   "oos_avg_r": -0.262,
+   "oos_avg_r": -0.227,
    "curve": [
     {
      "day": "2026-06-09",
@@ -3941,7 +3941,7 @@
     },
     {
      "day": "2026-12-17",
-     "cum_r": -39.1
+     "cum_r": -37.79
     }
    ]
   },
@@ -4451,7 +4451,7 @@
      "NQ\u00b7London 3-4am\u00b72R"
     ],
     "n": 2,
-    "r": -0.33
+    "r": 0.98
    }
   ],
   "curve": [
@@ -4621,17 +4621,17 @@
    },
    {
     "day": "2026-12-17",
-    "cum_r": -9.78
+    "cum_r": -8.47
    }
   ],
   "summary": {
    "n": 42,
    "win_rate": 28.6,
-   "avg_r": -0.233,
-   "total_r": -9.78,
-   "pf": 0.6
+   "avg_r": -0.202,
+   "total_r": -8.47,
+   "pf": 0.66
   },
-  "total_r_double_costs": -11.36,
+  "total_r_double_costs": -10.05,
   "distinct_specs_picked": 11,
   "step_days": 14,
   "max_picks": 4
@@ -5827,17 +5827,17 @@
      "gap_far": 26840.5,
      "gap_near": 26862.5,
      "entry_time": "2026-12-17 03:25",
-     "exit_time": "2026-12-17 04:00",
+     "exit_time": "2026-12-17 04:25",
      "entry": 26862.5,
      "stop": 26803.0,
      "target": 26981.5,
      "risk_pts": 59.5,
-     "outcome": "time",
-     "exit": 26903.75,
-     "pts": 41.25,
-     "r": 0.69,
-     "r_net": 0.685,
-     "dollars": 815.0
+     "outcome": "target",
+     "exit": 26981.5,
+     "pts": 119.0,
+     "r": 2.0,
+     "r_net": 1.992,
+     "dollars": 2370.0
     }
    ],
    "CL": [
