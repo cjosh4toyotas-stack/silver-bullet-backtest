@@ -1,1 +1,3 @@
 fill_utc,proxy,window,status,straight_side,qty,entry,risk,target_r,breakeven,deadline_utc,straight_outcome,straight_r,straight_dollars,inverse_outcome,inverse_r,inverse_dollars
+2026-12-17T17:30:51Z,SPY,Midday 12-1p,closed,short,684,715.917,0.73,2.0,0,2026-12-17T18:30:51Z,stop,-1.03,-513.0,target,1.97,984.96
+2026-12-17T17:30:51Z,SPY,Midday 12-1p,open,short,684,715.917,0.73,2.0,0,2026-12-17T18:30:51Z,,,,,,
