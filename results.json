@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-20 19:40",
+ "generated_utc": "2026-12-20 20:17",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -3273,10 +3273,10 @@
    "id": "t30-gap",
    "label": "3R target \u00b7 stop@gap edge",
    "n": 270,
-   "win_rate": 18.1,
-   "avg_r": -0.402,
-   "total_r": -108.59,
-   "pf": 0.56,
+   "win_rate": 18.5,
+   "avg_r": -0.387,
+   "total_r": -104.58,
+   "pf": 0.58,
    "per_market": {
     "NQ": {
      "n": 100,
@@ -3288,20 +3288,20 @@
     },
     "ES": {
      "n": 95,
-     "avg_r": -0.378
+     "avg_r": -0.336
     }
    },
    "is_avg_r": -0.366,
-   "oos_avg_r": -0.485,
+   "oos_avg_r": -0.436,
    "robust": false
   },
   {
    "id": "t15-gap",
    "label": "1.5R target \u00b7 stop@gap edge",
    "n": 270,
-   "win_rate": 26.3,
-   "avg_r": -0.461,
-   "total_r": -124.57,
+   "win_rate": 26.7,
+   "avg_r": -0.452,
+   "total_r": -122.0,
    "pf": 0.45,
    "per_market": {
     "NQ": {
@@ -3314,21 +3314,21 @@
     },
     "ES": {
      "n": 95,
-     "avg_r": -0.504
+     "avg_r": -0.477
     }
    },
    "is_avg_r": -0.474,
-   "oos_avg_r": -0.432,
+   "oos_avg_r": -0.4,
    "robust": false
   },
   {
    "id": "t20-gap",
    "label": "2R target \u00b7 stop@gap edge",
    "n": 270,
-   "win_rate": 21.1,
-   "avg_r": -0.485,
-   "total_r": -131.07,
-   "pf": 0.45,
+   "win_rate": 21.5,
+   "avg_r": -0.474,
+   "total_r": -128.0,
+   "pf": 0.46,
    "per_market": {
     "NQ": {
      "n": 100,
@@ -3340,20 +3340,20 @@
     },
     "ES": {
      "n": 95,
-     "avg_r": -0.447
+     "avg_r": -0.414
     }
    },
    "is_avg_r": -0.504,
-   "oos_avg_r": -0.444,
+   "oos_avg_r": -0.407,
    "robust": false
   },
   {
    "id": "t10-gap",
    "label": "1R target \u00b7 stop@gap edge",
    "n": 270,
-   "win_rate": 28.1,
-   "avg_r": -0.556,
-   "total_r": -150.07,
+   "win_rate": 28.5,
+   "avg_r": -0.548,
+   "total_r": -148.0,
    "pf": 0.32,
    "per_market": {
     "NQ": {
@@ -3366,11 +3366,11 @@
     },
     "ES": {
      "n": 95,
-     "avg_r": -0.541
+     "avg_r": -0.52
     }
    },
    "is_avg_r": -0.573,
-   "oos_avg_r": -0.517,
+   "oos_avg_r": -0.492,
    "robust": false
   }
  ],
@@ -12704,11 +12704,11 @@
      "target": 7848.75,
      "risk_pts": 4.75,
      "outcome": "time",
-     "exit": 7850.5,
-     "pts": 7.75,
-     "r": 1.63,
-     "r_net": 1.589,
-     "dollars": 377.5
+     "exit": 7850.75,
+     "pts": 7.5,
+     "r": 1.58,
+     "r_net": 1.537,
+     "dollars": 365.0
     },
     {
      "market": "ES",
@@ -13064,11 +13064,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.5,
-     "pts": 15.25,
-     "r": 0.87,
-     "r_net": 0.86,
-     "dollars": 752.5
+     "exit": 7718.0,
+     "pts": 14.75,
+     "r": 0.84,
+     "r_net": 0.831,
+     "dollars": 727.5
     },
     {
      "market": "ES",
