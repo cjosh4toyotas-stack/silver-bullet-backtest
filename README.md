@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-21 15:13 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 37408 bars, 2026-06-08 → 2026-12-21; CL: 37242 bars, 2026-06-09 → 2026-12-21; ES: 37135 bars, 2026-06-09 → 2026-12-21
+**Last updated:** 2026-12-21 15:40 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 37414 bars, 2026-06-08 → 2026-12-21; CL: 37248 bars, 2026-06-09 → 2026-12-21; ES: 37141 bars, 2026-06-09 → 2026-12-21
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -34,7 +34,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 |---|---|---|---|---|---|---|
 | NQ | 52 | 26.9% | -0.28 | -14.55 | 0.61 | −$7,615 |
 | CL | 11 | 18.2% | -0.45 | -5.0 | 0.44 | −$530 |
-| ES | 61 | 27.9% | -0.24 | -14.93 | 0.65 | −$2,948 |
+| ES | 62 | 27.4% | -0.26 | -15.93 | 0.64 | −$2,995 |
 
 ## Old vs New — the retro comparison
 
@@ -42,7 +42,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
-| OLD — base spec · all markets · all windows | 124 | 26.6% | -0.329 | -40.83 | 0.57 | -0.366 → -0.247 |
+| OLD — base spec · all markets · all windows | 125 | 26.4% | -0.337 | -42.09 | 0.56 | -0.373 → -0.253 |
 | NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 94 | 42.6% | -0.096 | -9.01 | 0.84 | 0.094 → -0.522 |
 
 ## System Lab — which variant is most profitable?
@@ -51,17 +51,17 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 
 | Rank | Variant | Trades | Win % | Avg R | Total R | PF | NQ avg R | ES avg R | CL avg R | IS → OOS | Robust |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2R · breakeven stop after +1R | 124 | 22.6% | -0.205 | -25.37 | 0.66 | -0.221 (52) | -0.186 (61) | -0.23 (11) | -0.184 → -0.25 | — |
-| 2 | FADE the setup (take opposite side) | 124 | 28.2% | -0.326 | -40.37 | 0.56 | -0.234 (52) | -0.356 (61) | -0.593 (11) | -0.357 → -0.256 | — |
-| 3 | 2R target · stop@sweep (base) | 124 | 26.6% | -0.329 | -40.83 | 0.57 | -0.319 (52) | -0.29 (61) | -0.593 (11) | -0.338 → -0.311 | — |
-| 4 | 1R target · stop@sweep | 124 | 33.9% | -0.379 | -47.0 | 0.46 | -0.42 (52) | -0.272 (61) | -0.775 (11) | -0.34 → -0.464 | — |
-| 5 | 2R · no time exit (hold 6.5h) | 124 | 21.8% | -0.392 | -48.64 | 0.52 | -0.404 (52) | -0.346 (61) | -0.593 (11) | -0.376 → -0.429 | — |
-| 6 | 1.5R target · stop@sweep | 124 | 27.4% | -0.417 | -51.69 | 0.45 | -0.412 (52) | -0.372 (61) | -0.684 (11) | -0.42 → -0.41 | — |
-| 7 | 3R target · stop@sweep | 124 | 21.0% | -0.426 | -52.84 | 0.48 | -0.404 (52) | -0.382 (61) | -0.775 (11) | -0.358 → -0.575 | — |
-| 8 | 3R target · stop@gap edge | 271 | 18.1% | -0.405 | -109.65 | 0.56 | -0.506 (101) | -0.378 (95) | -0.302 (75) | -0.366 → -0.492 | — |
-| 9 | 1.5R target · stop@gap edge | 271 | 26.2% | -0.464 | -125.63 | 0.44 | -0.555 (101) | -0.504 (95) | -0.288 (75) | -0.474 → -0.439 | — |
-| 10 | 2R target · stop@gap edge | 271 | 21.0% | -0.488 | -132.13 | 0.45 | -0.565 (101) | -0.447 (95) | -0.435 (75) | -0.504 → -0.451 | — |
-| 11 | 1R target · stop@gap edge | 271 | 28.0% | -0.558 | -151.13 | 0.32 | -0.664 (101) | -0.541 (95) | -0.435 (75) | -0.573 → -0.524 | — |
+| 1 | 2R · breakeven stop after +1R | 125 | 22.4% | -0.213 | -26.64 | 0.65 | -0.221 (52) | -0.204 (62) | -0.23 (11) | -0.195 → -0.253 | — |
+| 2 | FADE the setup (take opposite side) | 125 | 28.0% | -0.333 | -41.63 | 0.56 | -0.234 (52) | -0.37 (62) | -0.593 (11) | -0.366 → -0.26 | — |
+| 3 | 2R target · stop@sweep (base) | 125 | 26.4% | -0.337 | -42.09 | 0.56 | -0.319 (52) | -0.306 (62) | -0.593 (11) | -0.347 → -0.314 | — |
+| 4 | 1R target · stop@sweep | 125 | 33.6% | -0.386 | -48.27 | 0.45 | -0.42 (52) | -0.288 (62) | -0.775 (11) | -0.349 → -0.468 | — |
+| 5 | 2R · no time exit (hold 6.5h) | 125 | 21.6% | -0.399 | -49.91 | 0.52 | -0.404 (52) | -0.361 (62) | -0.593 (11) | -0.384 → -0.432 | — |
+| 6 | 1.5R target · stop@sweep | 125 | 27.2% | -0.424 | -52.96 | 0.45 | -0.412 (52) | -0.387 (62) | -0.684 (11) | -0.428 → -0.413 | — |
+| 7 | 3R target · stop@sweep | 125 | 20.8% | -0.433 | -54.1 | 0.47 | -0.404 (52) | -0.397 (62) | -0.775 (11) | -0.367 → -0.579 | — |
+| 8 | 3R target · stop@gap edge | 272 | 18.4% | -0.392 | -106.73 | 0.57 | -0.506 (101) | -0.344 (96) | -0.302 (75) | -0.349 → -0.492 | — |
+| 9 | 1.5R target · stop@gap edge | 272 | 26.5% | -0.457 | -124.21 | 0.45 | -0.555 (101) | -0.484 (96) | -0.288 (75) | -0.464 → -0.44 | — |
+| 10 | 2R target · stop@gap edge | 272 | 21.3% | -0.479 | -130.21 | 0.46 | -0.565 (101) | -0.422 (96) | -0.435 (75) | -0.49 → -0.452 | — |
+| 11 | 1R target · stop@gap edge | 272 | 28.3% | -0.552 | -150.21 | 0.32 | -0.664 (101) | -0.526 (96) | -0.435 (75) | -0.565 → -0.524 | — |
 
 ## Oil Lab — a Silver Bullet restructured for CL
 
