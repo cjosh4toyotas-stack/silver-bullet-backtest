@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21 10:40",
+ "generated_utc": "2026-12-21 11:13",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 37354,
+   "bars": 37360,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-21 05:30"
+   "last_ny": "2026-12-21 06:00"
   },
   {
    "contract": "CL",
-   "bars": 37188,
+   "bars": 37194,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-21 05:30"
+   "last_ny": "2026-12-21 06:00"
   },
   {
    "contract": "ES",
-   "bars": 37081,
+   "bars": 37087,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-21 05:30"
+   "last_ny": "2026-12-21 06:00"
   }
  ],
  "overall": {
@@ -3142,13 +3142,13 @@
    "label": "FADE the setup (take opposite side)",
    "n": 124,
    "win_rate": 28.2,
-   "avg_r": -0.327,
-   "total_r": -40.51,
+   "avg_r": -0.326,
+   "total_r": -40.37,
    "pf": 0.56,
    "per_market": {
     "NQ": {
      "n": 52,
-     "avg_r": -0.236
+     "avg_r": -0.234
     },
     "CL": {
      "n": 11,
@@ -3160,7 +3160,7 @@
     }
    },
    "is_avg_r": -0.357,
-   "oos_avg_r": -0.26,
+   "oos_avg_r": -0.256,
    "robust": false
   },
   {
