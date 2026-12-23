@@ -2,7 +2,7 @@
 
 Simulated scoring of the same paper fills in both directions. No inverse orders are placed.
 
-Scored: 1 | waiting: 0
+Scored: 1 | waiting: 1
 
 | | Wins | Total R | Dollars |
 |---|---|---|---|
