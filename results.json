@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23 02:40",
+ "generated_utc": "2026-12-23 03:16",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 37809,
+   "bars": 37816,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-22 21:30"
+   "last_ny": "2026-12-22 22:05"
   },
   {
    "contract": "CL",
-   "bars": 37644,
+   "bars": 37650,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-22 21:30"
+   "last_ny": "2026-12-22 22:00"
   },
   {
    "contract": "ES",
-   "bars": 37536,
+   "bars": 37543,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-22 21:30"
+   "last_ny": "2026-12-22 22:05"
   }
  ],
  "overall": {
