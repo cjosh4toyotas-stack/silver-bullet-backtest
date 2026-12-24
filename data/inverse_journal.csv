@@ -3,3 +3,5 @@ fill_utc,proxy,window,status,straight_side,qty,entry,risk,target_r,breakeven,dea
 2026-12-17T17:30:51Z,SPY,Midday 12-1p,open,short,684,715.917,0.73,2.0,0,2026-12-17T18:30:51Z,,,,,,
 2026-12-23T13:36:07Z,SPY,Pre-market 8-9a,closed,short,1492,729.6608,0.67,3.0,0,2026-12-23T15:36:07Z,target,2.97,2969.08,stop,-1.03,-1029.48
 2026-12-23T13:36:07Z,SPY,Pre-market 8-9a,open,short,1492,729.6608,0.67,3.0,0,2026-12-23T15:36:07Z,,,,,,
+2026-12-24T16:55:57Z,SPY,Late-morning 11a-12p,closed,short,666,739.596,0.75,2.5,1,2026-12-24T17:55:57Z,stop,-1.03,-512.82,breakeven,-0.03,-13.32
+2026-12-24T16:55:57Z,SPY,Late-morning 11a-12p,open,short,666,739.596,0.75,2.5,1,2026-12-24T17:55:57Z,,,,,,
