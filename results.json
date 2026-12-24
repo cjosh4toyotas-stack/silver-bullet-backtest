@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-24 17:40",
+ "generated_utc": "2026-12-24 18:16",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 38150,
+   "bars": 38155,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-24 12:30"
+   "last_ny": "2026-12-24 12:55"
   },
   {
    "contract": "CL",
-   "bars": 37986,
+   "bars": 37991,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-24 12:30"
+   "last_ny": "2026-12-24 12:55"
   },
   {
    "contract": "ES",
-   "bars": 37877,
+   "bars": 37882,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-24 12:30"
+   "last_ny": "2026-12-24 12:55"
   }
  ],
  "overall": {
@@ -4744,6 +4744,16 @@
     ],
     "n": 7,
     "r": 0.78
+   },
+   {
+    "start": "2026-12-24",
+    "picked": [
+     "NQ\u00b7Midday 12-1p\u00b71R",
+     "NQ\u00b7London 3-4am\u00b72R\u00b7BE",
+     "NQ\u00b7Pre-settle 1:30-2:30p\u00b71R"
+    ],
+    "n": 0,
+    "r": 0
    }
   ],
   "curve": [
@@ -14661,6 +14671,30 @@
      "r": -1.0,
      "r_net": -1.032,
      "dollars": -322.5
+    },
+    {
+     "market": "ES",
+     "contract": "ES",
+     "day": "2026-12-24",
+     "window": "Midday 12-1p",
+     "bias": "bear",
+     "sweep_time": "2026-12-24 11:30",
+     "sweep_px": 7499.25,
+     "fvg_time": "2026-12-24 12:35",
+     "gap_far": 7496.25,
+     "gap_near": 7493.75,
+     "entry_time": "2026-12-24 12:55",
+     "exit_time": "2026-12-24 12:55",
+     "entry": 7493.75,
+     "stop": 7496.5,
+     "target": 7488.25,
+     "risk_pts": 2.75,
+     "outcome": "stop",
+     "exit": 7496.5,
+     "pts": -2.75,
+     "r": -1.0,
+     "r_net": -1.073,
+     "dollars": -147.5
     }
    ],
    "NQ": [
