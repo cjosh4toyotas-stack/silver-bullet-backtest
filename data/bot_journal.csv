@@ -140,3 +140,4 @@ date,proxy,market,window,bias,qty,entry,stop,target,exit,outcome,pts,r,dollars
 2026-12-24,SPY,ES,Late-morning 11a-12p,bear,,739.49,740.24,737.62,,signal,,,
 2026-12-24,SPY,ES,Late-morning 11a-12p,bear,666,739.6,,,740.28,stop,-0.68,-0.91,-452.34
 2026-12-24,SPY,ES,Midday 12-1p,bear,,739.81,740.13,739.17,,skip-stop-too-tight,,,
+2026-12-28,SPY,ES,London 3-4a,bull,,735.67,734.92,737.92,,signal,,,
