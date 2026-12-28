@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28 14:40",
+ "generated_utc": "2026-12-28 15:13",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 38342,
+   "bars": 38348,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-28 09:30"
+   "last_ny": "2026-12-28 10:00"
   },
   {
    "contract": "CL",
-   "bars": 38178,
+   "bars": 38184,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-28 09:30"
+   "last_ny": "2026-12-28 10:00"
   },
   {
    "contract": "ES",
-   "bars": 38069,
+   "bars": 38075,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-28 09:30"
+   "last_ny": "2026-12-28 10:00"
   }
  ],
  "overall": {
@@ -4227,13 +4227,13 @@
   },
   "new": {
    "label": "NEW v3 (sel. Sep 19) \u2014 NQ midday\u00b71R \u00b7 ES open+pre-settle\u00b71R & London\u00b72R \u00b7 CL not traded",
-   "n": 96,
-   "win_rate": 41.7,
-   "avg_r": -0.117,
-   "total_r": -11.2,
+   "n": 97,
+   "win_rate": 41.2,
+   "avg_r": -0.118,
+   "total_r": -11.43,
    "pf": 0.8,
    "is_avg_r": 0.091,
-   "oos_avg_r": -0.596,
+   "oos_avg_r": -0.584,
    "curve": [
     {
      "day": "2026-06-09",
@@ -4618,6 +4618,10 @@
     {
      "day": "2026-12-23",
      "cum_r": -11.2
+    },
+    {
+     "day": "2026-12-28",
+     "cum_r": -11.43
     }
    ]
   }
@@ -10419,6 +10423,30 @@
      "r": -1.0,
      "r_net": -1.16,
      "dollars": -72.5
+    },
+    {
+     "market": "ES",
+     "contract": "ES",
+     "day": "2026-12-28",
+     "window": "NYMEX open 9-10a",
+     "bias": "bear",
+     "sweep_time": "2026-12-28 08:35",
+     "sweep_px": 7457.5,
+     "fvg_time": "2026-12-28 09:40",
+     "gap_far": 7454.5,
+     "gap_near": 7449.25,
+     "entry_time": "2026-12-28 09:45",
+     "exit_time": "2026-12-28 10:00",
+     "entry": 7449.25,
+     "stop": 7457.75,
+     "target": 7440.75,
+     "risk_pts": 8.5,
+     "outcome": "time",
+     "exit": 7451.0,
+     "pts": -1.75,
+     "r": -0.21,
+     "r_net": -0.229,
+     "dollars": -97.5
     }
    ]
   },
@@ -14695,6 +14723,30 @@
      "r": -1.0,
      "r_net": -1.073,
      "dollars": -147.5
+    },
+    {
+     "market": "ES",
+     "contract": "ES",
+     "day": "2026-12-28",
+     "window": "NYMEX open 9-10a",
+     "bias": "bear",
+     "sweep_time": "2026-12-28 08:35",
+     "sweep_px": 7457.5,
+     "fvg_time": "2026-12-28 09:40",
+     "gap_far": 7454.5,
+     "gap_near": 7449.25,
+     "entry_time": "2026-12-28 09:45",
+     "exit_time": "2026-12-28 10:00",
+     "entry": 7449.25,
+     "stop": 7457.75,
+     "target": 7423.75,
+     "risk_pts": 8.5,
+     "outcome": "time",
+     "exit": 7451.0,
+     "pts": -1.75,
+     "r": -0.21,
+     "r_net": -0.229,
+     "dollars": -97.5
     }
    ],
    "NQ": [
