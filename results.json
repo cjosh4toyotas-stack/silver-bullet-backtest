@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28 15:13",
+ "generated_utc": "2026-12-28 15:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 38348,
+   "bars": 38354,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-28 10:00"
+   "last_ny": "2026-12-28 10:30"
   },
   {
    "contract": "CL",
-   "bars": 38184,
+   "bars": 38190,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-28 10:00"
+   "last_ny": "2026-12-28 10:30"
   },
   {
    "contract": "ES",
-   "bars": 38075,
+   "bars": 38081,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-28 10:00"
+   "last_ny": "2026-12-28 10:30"
   }
  ],
  "overall": {
@@ -4229,11 +4229,11 @@
    "label": "NEW v3 (sel. Sep 19) \u2014 NQ midday\u00b71R \u00b7 ES open+pre-settle\u00b71R & London\u00b72R \u00b7 CL not traded",
    "n": 97,
    "win_rate": 41.2,
-   "avg_r": -0.118,
-   "total_r": -11.43,
-   "pf": 0.8,
+   "avg_r": -0.126,
+   "total_r": -12.23,
+   "pf": 0.79,
    "is_avg_r": 0.091,
-   "oos_avg_r": -0.584,
+   "oos_avg_r": -0.61,
    "curve": [
     {
      "day": "2026-06-09",
@@ -4621,7 +4621,7 @@
     },
     {
      "day": "2026-12-28",
-     "cum_r": -11.43
+     "cum_r": -12.23
     }
    ]
   }
@@ -10436,17 +10436,17 @@
      "gap_far": 7454.5,
      "gap_near": 7449.25,
      "entry_time": "2026-12-28 09:45",
-     "exit_time": "2026-12-28 10:00",
+     "exit_time": "2026-12-28 10:10",
      "entry": 7449.25,
      "stop": 7457.75,
      "target": 7440.75,
      "risk_pts": 8.5,
-     "outcome": "time",
-     "exit": 7451.0,
-     "pts": -1.75,
-     "r": -0.21,
-     "r_net": -0.229,
-     "dollars": -97.5
+     "outcome": "stop",
+     "exit": 7457.75,
+     "pts": -8.5,
+     "r": -1.0,
+     "r_net": -1.024,
+     "dollars": -435.0
     }
    ]
   },
@@ -14736,17 +14736,17 @@
      "gap_far": 7454.5,
      "gap_near": 7449.25,
      "entry_time": "2026-12-28 09:45",
-     "exit_time": "2026-12-28 10:00",
+     "exit_time": "2026-12-28 10:10",
      "entry": 7449.25,
      "stop": 7457.75,
      "target": 7423.75,
      "risk_pts": 8.5,
-     "outcome": "time",
-     "exit": 7451.0,
-     "pts": -1.75,
-     "r": -0.21,
-     "r_net": -0.229,
-     "dollars": -97.5
+     "outcome": "stop",
+     "exit": 7457.75,
+     "pts": -8.5,
+     "r": -1.0,
+     "r_net": -1.024,
+     "dollars": -435.0
     }
    ],
    "NQ": [
