@@ -21,7 +21,7 @@ Checks (NY date = today):
   5. no closed trade today exceeded ~1.5x the
      $1,000 risk budget in dollars               -> sizing / slippage bug
   6. overnight leg (v4.11): an entry (or skip) row today, a close row
-     today when yesterday opened one, no single night worse than -$6,000
+     today when yesterday opened one, no single night worse than -$30,000
 Weekends and NYSE full-day holidays are skipped.
 """
 import csv
@@ -241,7 +241,7 @@ def main():
                 usd = 0.0
             notes.append(f"overnight: {r.get('qty')} VOO {r.get('entry')} -> {r.get('exit')} "
                          f"= {usd:+,.0f}$")
-            if usd < -6000:
+            if usd < -30000:   # v4.12.2: base is $500k; worst night in 5y ~ -3.7% = -$18.5k
                 problems.append(f"OVERNIGHT: one night lost {usd:+,.0f}$ - beyond anything "
                                 f"in the 5-year study (worst night ~-3.7% of base)")
         if opened:
