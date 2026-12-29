@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29 17:12",
+ "generated_utc": "2026-12-29 17:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 38647,
+   "bars": 38653,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-29 12:00"
+   "last_ny": "2026-12-29 12:30"
   },
   {
    "contract": "CL",
-   "bars": 38484,
+   "bars": 38490,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-29 12:00"
+   "last_ny": "2026-12-29 12:30"
   },
   {
    "contract": "ES",
-   "bars": 38374,
+   "bars": 38380,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-29 12:00"
+   "last_ny": "2026-12-29 12:30"
   }
  ],
  "overall": {
@@ -4283,13 +4283,13 @@
   },
   "new": {
    "label": "NEW v3 (sel. Sep 19) \u2014 NQ midday\u00b71R \u00b7 ES open+pre-settle\u00b71R & London\u00b72R \u00b7 CL not traded",
-   "n": 99,
-   "win_rate": 41.4,
-   "avg_r": -0.124,
-   "total_r": -12.32,
-   "pf": 0.79,
-   "is_avg_r": 0.058,
-   "oos_avg_r": -0.544,
+   "n": 100,
+   "win_rate": 41.0,
+   "avg_r": -0.131,
+   "total_r": -13.14,
+   "pf": 0.78,
+   "is_avg_r": 0.042,
+   "oos_avg_r": -0.537,
    "curve": [
     {
      "day": "2026-06-09",
@@ -4686,6 +4686,10 @@
     {
      "day": "2026-12-29",
      "cum_r": -12.32
+    },
+    {
+     "day": "2026-12-29",
+     "cum_r": -13.14
     }
    ]
   }
@@ -4820,8 +4824,8 @@
      "NQ\u00b7London 3-4am\u00b72R\u00b7BE",
      "NQ\u00b7Pre-settle 1:30-2:30p\u00b71R"
     ],
-    "n": 2,
-    "r": -2.04
+    "n": 3,
+    "r": -2.86
    }
   ],
   "curve": [
@@ -5020,16 +5024,20 @@
    {
     "day": "2026-12-29",
     "cum_r": -10.71
+   },
+   {
+    "day": "2026-12-29",
+    "cum_r": -11.53
    }
   ],
   "summary": {
-   "n": 49,
-   "win_rate": 28.6,
-   "avg_r": -0.219,
-   "total_r": -10.71,
-   "pf": 0.63
+   "n": 50,
+   "win_rate": 28.0,
+   "avg_r": -0.231,
+   "total_r": -11.53,
+   "pf": 0.61
   },
-  "total_r_double_costs": -12.53,
+  "total_r_double_costs": -13.36,
   "distinct_specs_picked": 11,
   "step_days": 14,
   "max_picks": 4
@@ -8692,6 +8700,30 @@
      "r": -1.0,
      "r_net": -1.014,
      "dollars": -700.0
+    },
+    {
+     "market": "NQ",
+     "contract": "NQ",
+     "day": "2026-12-29",
+     "window": "Midday 12-1p",
+     "bias": "bull",
+     "sweep_time": "2026-12-29 12:10",
+     "sweep_px": 28063.5,
+     "fvg_time": "2026-12-29 12:20",
+     "gap_far": 28091.25,
+     "gap_near": 28097.0,
+     "entry_time": "2026-12-29 12:25",
+     "exit_time": "2026-12-29 12:30",
+     "entry": 28097.0,
+     "stop": 28063.25,
+     "target": 28130.75,
+     "risk_pts": 33.75,
+     "outcome": "time",
+     "exit": 28069.75,
+     "pts": -27.25,
+     "r": -0.81,
+     "r_net": -0.822,
+     "dollars": -555.0
     }
    ],
    "CL": [],
@@ -14963,6 +14995,30 @@
      "r": 0.0,
      "r_net": -0.032,
      "dollars": -10.0
+    },
+    {
+     "market": "ES",
+     "contract": "ES",
+     "day": "2026-12-29",
+     "window": "Midday 12-1p",
+     "bias": "bull",
+     "sweep_time": "2026-12-29 12:10",
+     "sweep_px": 7449.5,
+     "fvg_time": "2026-12-29 12:20",
+     "gap_far": 7453.5,
+     "gap_near": 7454.0,
+     "entry_time": "2026-12-29 12:25",
+     "exit_time": "2026-12-29 12:25",
+     "entry": 7454.0,
+     "stop": 7453.25,
+     "target": 7455.5,
+     "risk_pts": 0.75,
+     "outcome": "stop",
+     "exit": 7453.25,
+     "pts": -0.75,
+     "r": -1.0,
+     "r_net": -1.267,
+     "dollars": -47.5
     }
    ],
    "NQ": [
@@ -15421,6 +15477,30 @@
      "r": -1.0,
      "r_net": -1.014,
      "dollars": -700.0
+    },
+    {
+     "market": "NQ",
+     "contract": "NQ",
+     "day": "2026-12-29",
+     "window": "Midday 12-1p",
+     "bias": "bull",
+     "sweep_time": "2026-12-29 12:10",
+     "sweep_px": 28063.5,
+     "fvg_time": "2026-12-29 12:20",
+     "gap_far": 28091.25,
+     "gap_near": 28097.0,
+     "entry_time": "2026-12-29 12:25",
+     "exit_time": "2026-12-29 12:30",
+     "entry": 28097.0,
+     "stop": 28063.25,
+     "target": 28130.75,
+     "risk_pts": 33.75,
+     "outcome": "time",
+     "exit": 28069.75,
+     "pts": -27.25,
+     "r": -0.81,
+     "r_net": -0.822,
+     "dollars": -555.0
     }
    ]
   }
