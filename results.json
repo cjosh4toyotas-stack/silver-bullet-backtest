@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29 14:40",
+ "generated_utc": "2026-12-29 15:14",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 38617,
+   "bars": 38623,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-29 09:30"
+   "last_ny": "2026-12-29 10:00"
   },
   {
    "contract": "CL",
-   "bars": 38454,
+   "bars": 38460,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-29 09:30"
+   "last_ny": "2026-12-29 10:00"
   },
   {
    "contract": "ES",
-   "bars": 38344,
+   "bars": 38350,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-29 09:30"
+   "last_ny": "2026-12-29 10:00"
   }
  ],
  "overall": {
@@ -3489,10 +3489,10 @@
    "id": "t30-gap",
    "label": "3R target \u00b7 stop@gap edge",
    "n": 287,
-   "win_rate": 18.5,
-   "avg_r": -0.391,
-   "total_r": -112.1,
-   "pf": 0.57,
+   "win_rate": 18.8,
+   "avg_r": -0.377,
+   "total_r": -108.1,
+   "pf": 0.59,
    "per_market": {
     "NQ": {
      "n": 107,
@@ -3504,21 +3504,21 @@
     },
     "ES": {
      "n": 100,
-     "avg_r": -0.379
+     "avg_r": -0.339
     }
    },
    "is_avg_r": -0.372,
-   "oos_avg_r": -0.433,
+   "oos_avg_r": -0.387,
    "robust": false
   },
   {
    "id": "t15-gap",
    "label": "1.5R target \u00b7 stop@gap edge",
    "n": 287,
-   "win_rate": 26.5,
-   "avg_r": -0.458,
-   "total_r": -131.58,
-   "pf": 0.45,
+   "win_rate": 26.8,
+   "avg_r": -0.45,
+   "total_r": -129.01,
+   "pf": 0.46,
    "per_market": {
     "NQ": {
      "n": 107,
@@ -3530,21 +3530,21 @@
     },
     "ES": {
      "n": 100,
-     "avg_r": -0.514
+     "avg_r": -0.488
     }
    },
    "is_avg_r": -0.476,
-   "oos_avg_r": -0.418,
+   "oos_avg_r": -0.388,
    "robust": false
   },
   {
    "id": "t20-gap",
    "label": "2R target \u00b7 stop@gap edge",
    "n": 287,
-   "win_rate": 21.6,
-   "avg_r": -0.472,
-   "total_r": -135.58,
-   "pf": 0.47,
+   "win_rate": 22.0,
+   "avg_r": -0.462,
+   "total_r": -132.51,
+   "pf": 0.48,
    "per_market": {
     "NQ": {
      "n": 107,
@@ -3556,20 +3556,20 @@
     },
     "ES": {
      "n": 100,
-     "avg_r": -0.454
+     "avg_r": -0.423
     }
    },
    "is_avg_r": -0.496,
-   "oos_avg_r": -0.418,
+   "oos_avg_r": -0.382,
    "robust": false
   },
   {
    "id": "t10-gap",
    "label": "1R target \u00b7 stop@gap edge",
    "n": 287,
-   "win_rate": 28.2,
-   "avg_r": -0.556,
-   "total_r": -159.58,
+   "win_rate": 28.6,
+   "avg_r": -0.549,
+   "total_r": -157.51,
    "pf": 0.32,
    "per_market": {
     "NQ": {
@@ -3582,11 +3582,11 @@
     },
     "ES": {
      "n": 100,
-     "avg_r": -0.554
+     "avg_r": -0.533
     }
    },
    "is_avg_r": -0.576,
-   "oos_avg_r": -0.51,
+   "oos_avg_r": -0.486,
    "robust": false
   }
  ],
@@ -4257,11 +4257,11 @@
    "label": "NEW v3 (sel. Sep 19) \u2014 NQ midday\u00b71R \u00b7 ES open+pre-settle\u00b71R & London\u00b72R \u00b7 CL not traded",
    "n": 99,
    "win_rate": 41.4,
-   "avg_r": -0.134,
-   "total_r": -13.24,
-   "pf": 0.78,
+   "avg_r": -0.124,
+   "total_r": -12.32,
+   "pf": 0.79,
    "is_avg_r": 0.058,
-   "oos_avg_r": -0.575,
+   "oos_avg_r": -0.544,
    "curve": [
     {
      "day": "2026-06-09",
@@ -4657,7 +4657,7 @@
     },
     {
      "day": "2026-12-29",
-     "cum_r": -13.24
+     "cum_r": -12.32
     }
    ]
   }
@@ -10552,17 +10552,17 @@
      "gap_far": 7477.25,
      "gap_near": 7475.25,
      "entry_time": "2026-12-29 09:30",
-     "exit_time": "2026-12-29 09:30",
+     "exit_time": "2026-12-29 09:50",
      "entry": 7475.25,
      "stop": 7481.5,
      "target": 7469.0,
      "risk_pts": 6.25,
-     "outcome": "time",
-     "exit": 7474.75,
-     "pts": 0.5,
-     "r": 0.08,
-     "r_net": 0.048,
-     "dollars": 15.0
+     "outcome": "target",
+     "exit": 7469.0,
+     "pts": 6.25,
+     "r": 1.0,
+     "r_net": 0.968,
+     "dollars": 302.5
     }
    ]
   },
@@ -13706,11 +13706,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.5,
-     "pts": 15.25,
-     "r": 0.87,
-     "r_net": 0.86,
-     "dollars": 752.5
+     "exit": 7718.0,
+     "pts": 14.75,
+     "r": 0.84,
+     "r_net": 0.831,
+     "dollars": 727.5
     },
     {
      "market": "ES",
@@ -14900,17 +14900,17 @@
      "gap_far": 7477.25,
      "gap_near": 7475.25,
      "entry_time": "2026-12-29 09:30",
-     "exit_time": "2026-12-29 09:30",
+     "exit_time": "2026-12-29 09:35",
      "entry": 7475.25,
      "stop": 7475.25,
      "target": 7456.5,
      "risk_pts": 6.25,
-     "outcome": "time",
-     "exit": 7474.75,
-     "pts": 0.5,
-     "r": 0.08,
-     "r_net": 0.048,
-     "dollars": 15.0
+     "outcome": "breakeven",
+     "exit": 7475.25,
+     "pts": 0.0,
+     "r": 0.0,
+     "r_net": -0.032,
+     "dollars": -10.0
     }
    ],
    "NQ": [
