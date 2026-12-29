@@ -2,6 +2,14 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.12.2 (2026-12-28): OVERNIGHT BASE $100,000 -> $500,000 (Josh's call).
+Exposure rule unchanged: notional = base x min(1.5, 0.15 / rv20), so at
+today's 20% realized vol that is ~0.75x = ~$375,000 of VOO, never more
+than $750,000 (within the paper account's cash, no margin). The 28-day
+loss halt scales with it: -$6,000 -> -$30,000 (still 6% of base). The
+5-year study's worst single night (-3.7% of base) is now ~-$18,500.
+Silver Bullet legs and their breakers untouched.
+
 v4.12.1 (2026-12-28): OVERNIGHT LEG - closed-market guard. 12/24 was a
 1pm early close and 12/25 a holiday; the 15:57 market BUY on each day went
 "unfilled" but was left working as a DAY order, so IBKR filled BOTH at
@@ -327,10 +335,10 @@ HALT_FILE = os.path.join(HERE, "sb_halt.txt")
 
 # v4.11 overnight leg (see changelog). Separate symbol, journal, breaker.
 OVERNIGHT = {
-    "on": True, "sym": "VOO", "base": 100_000.0,   # $ notional at 1.0x exposure
+    "on": True, "sym": "VOO", "base": 500_000.0,   # $ notional at 1.0x exposure (v4.12.2)
     "target_vol": 0.15, "max_lev": 1.5, "vol_n": 20,
     "entry": (15, 57, 0), "deadline": (15, 59, 30), "exit": (9, 30, 5),
-    "halt_28d": 6000.0,                            # no entries while 28-day P&L <= -$6,000
+    "halt_28d": 30000.0,                           # no entries while 28-day P&L <= -$30,000 (6% of base)
 }
 ON_JOURNAL = os.path.join(HERE, "sb_overnight_journal.csv")
 ON_KILL = os.path.join(HERE, "STOP_OVERNIGHT")
