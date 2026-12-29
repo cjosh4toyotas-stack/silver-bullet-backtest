@@ -2,6 +2,18 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.12.1 (2026-12-28): OVERNIGHT LEG - closed-market guard. 12/24 was a
+1pm early close and 12/25 a holiday; the 15:57 market BUY on each day went
+"unfilled" but was left working as a DAY order, so IBKR filled BOTH at
+Monday's open (212 VOO) and the 09:30 exit sold them minutes later for
+-$275: bought at the open instead of the close, the one thing this leg
+must never do. Fixes: (1) an entry is placed only if VOO's latest 1-min
+bar is less than 3 minutes old (market actually open now; early closes
+and holidays journal "overnight-skip-closed"); (2) any entry or exit
+order that is not filled after the wait is CANCELLED, never left working;
+(3) before an exit, open VOO orders are cancelled first so two sells can
+never stack into a short. No strategy change.
+
 v4.12 (2026-12-16): INVERSE LOG (no trading change). Every real fill is also
 scored in the opposite direction, after the fact, from IBKR 1-min bars, next
 to the same fill scored straight. See bot/inverse_shadow.py. It places no
@@ -724,9 +736,41 @@ def on_exposure(ib, contract):
 def _wait_fill(ib, trade, secs):
     for _ in range(secs):
         ib.sleep(1)
-        if trade.orderStatus.status == "Filled":
+        if trade.orderStatus.status in ("Filled", "Cancelled", "ApiCancelled", "Inactive"):
             break
+    if trade.orderStatus.status not in ("Filled", "Cancelled", "ApiCancelled", "Inactive"):
+        try:
+            ib.cancelOrder(trade.order)
+            ib.sleep(2)
+        except Exception as e:
+            log(f"cancel of unfilled overnight order failed: {e}")
     return trade.orderStatus.avgFillPrice or None, int(trade.orderStatus.filled or 0)
+
+
+def _last_bar_age(ib, contract):
+    """Seconds since VOO's latest 1-min TRADES bar, or None. Large = the
+    market is not trading right now (holiday, early close)."""
+    try:
+        raw = ib.reqHistoricalData(
+            contract, endDateTime="", durationStr="600 S",
+            barSizeSetting="1 min", whatToShow="TRADES", useRTH=True,
+            formatDate=2)
+        if not raw:
+            return None
+        t = raw[-1].date
+        if not isinstance(t, datetime):
+            return None
+        return (datetime.now(t.tzinfo) - t).total_seconds()
+    except Exception as e:
+        log(f"last-bar check failed: {e}")
+        return None
+
+
+def _cancel_open_orders(ib, sym):
+    for tr in list(ib.openTrades()):
+        if getattr(tr.contract, "symbol", "") == sym:
+            ib.cancelOrder(tr.order)
+    ib.sleep(1)
 
 
 def overnight_step(ib, contract, now, today, block, dry, state):
@@ -748,6 +792,7 @@ def overnight_step(ib, contract, now, today, block, dry, state):
         if dry:
             log(f"OVERNIGHT dry-run: would SELL {qty} {sym}")
             return
+        _cancel_open_orders(ib, sym)    # v4.12.1: never stack two sells
         o = MarketOrder("SELL", qty)
         tr = ib.placeOrder(contract, o)
         fill, filled = _wait_fill(ib, tr, 90)
@@ -793,6 +838,15 @@ def overnight_step(ib, contract, now, today, block, dry, state):
                         "qty": qty, "entry": round(live, 2), "outcome": "overnight-dry",
                         "exposure": round(exp, 2), "note": f"rv20 {rv:.1%}"})
             log(f"OVERNIGHT dry-run: would BUY {qty} {sym} @ ~{live:.2f} ({exp:.2f}x)")
+            return
+        # v4.12.1: only buy while the market is actually trading (an early
+        # close or holiday leaves a DAY order to fill at the next open)
+        age = _last_bar_age(ib, contract)
+        if age is None or age > 180:
+            on_journal({"date": str(today), "proxy": sym, "window": "Overnight close->open",
+                        "outcome": "overnight-skip-closed",
+                        "note": f"last trade {age if age is None else int(age)}s ago"})
+            log(f"OVERNIGHT skipped: market not trading now (last bar {age}s ago)")
             return
         o = MarketOrder("BUY", qty)
         tr = ib.placeOrder(contract, o)
