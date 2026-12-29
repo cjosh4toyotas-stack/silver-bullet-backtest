@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-29 17:40 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 38653 bars, 2026-06-08 → 2026-12-29; CL: 38490 bars, 2026-06-09 → 2026-12-29; ES: 38380 bars, 2026-06-09 → 2026-12-29
+**Last updated:** 2026-12-29 18:17 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 38660 bars, 2026-06-08 → 2026-12-29; CL: 38497 bars, 2026-06-09 → 2026-12-29; ES: 38387 bars, 2026-06-09 → 2026-12-29
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -43,7 +43,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
 | OLD — base spec · all markets · all windows | 133 | 25.6% | -0.357 | -47.5 | 0.54 | -0.393 → -0.273 |
-| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 100 | 41.0% | -0.131 | -13.14 | 0.78 | 0.042 → -0.537 |
+| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 100 | 41.0% | -0.133 | -13.34 | 0.78 | 0.042 → -0.544 |
 
 ## System Lab — which variant is most profitable?
 
@@ -58,10 +58,10 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 | 5 | 2R · no time exit (hold 6.5h) | 133 | 21.1% | -0.416 | -55.31 | 0.5 | -0.449 (56) | -0.394 (65) | -0.384 (12) | -0.427 → -0.391 | — |
 | 6 | 1.5R target · stop@sweep | 133 | 27.1% | -0.424 | -56.36 | 0.45 | -0.412 (56) | -0.419 (65) | -0.509 (12) | -0.461 → -0.339 | — |
 | 7 | 3R target · stop@sweep | 133 | 20.3% | -0.44 | -58.51 | 0.47 | -0.448 (56) | -0.428 (65) | -0.467 (12) | -0.404 → -0.521 | — |
-| 8 | 3R target · stop@gap edge | 288 | 18.8% | -0.379 | -109.26 | 0.58 | -0.503 (107) | -0.339 (100) | -0.267 (81) | -0.372 → -0.396 | — |
-| 9 | 1.5R target · stop@gap edge | 288 | 26.7% | -0.452 | -130.18 | 0.46 | -0.564 (107) | -0.488 (100) | -0.26 (81) | -0.476 → -0.397 | — |
-| 10 | 2R target · stop@gap edge | 288 | 21.9% | -0.464 | -133.68 | 0.47 | -0.568 (107) | -0.423 (100) | -0.378 (81) | -0.496 → -0.391 | — |
-| 11 | 1R target · stop@gap edge | 288 | 28.5% | -0.551 | -158.68 | 0.32 | -0.671 (107) | -0.533 (100) | -0.415 (81) | -0.576 → -0.494 | — |
+| 8 | 3R target · stop@gap edge | 288 | 18.4% | -0.393 | -113.27 | 0.57 | -0.503 (107) | -0.379 (100) | -0.267 (81) | -0.372 → -0.441 | — |
+| 9 | 1.5R target · stop@gap edge | 288 | 26.4% | -0.461 | -132.75 | 0.45 | -0.564 (107) | -0.514 (100) | -0.26 (81) | -0.476 → -0.426 | — |
+| 10 | 2R target · stop@gap edge | 288 | 21.5% | -0.475 | -136.75 | 0.46 | -0.568 (107) | -0.454 (100) | -0.378 (81) | -0.496 → -0.426 | — |
+| 11 | 1R target · stop@gap edge | 288 | 28.1% | -0.558 | -160.75 | 0.32 | -0.671 (107) | -0.554 (100) | -0.415 (81) | -0.576 → -0.517 | — |
 
 ## Oil Lab — a Silver Bullet restructured for CL
 
@@ -86,7 +86,7 @@ Simulation of adaptive re-optimization with **zero hindsight**: every 14 days, t
 
 | Trades | Win % | Avg R | **Total R** | PF | At 2× costs | Specs churned |
 |---|---|---|---|---|---|---|
-| 50 | 28.0% | -0.231 | **-11.53** | 0.61 | -13.36 | 11 distinct specs |
+| 50 | 28.0% | -0.234 | **-11.72** | 0.61 | -13.56 | 11 distinct specs |
 
 **Reading:** negative or flat walk-forward means the re-optimization process itself has no demonstrated edge — each period's 'best' specs did not stay best. High spec churn reinforces it: a real edge picks the same specs repeatedly; noise picks new ones each time.
 
