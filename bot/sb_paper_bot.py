@@ -2,6 +2,16 @@
 """
 Silver Bullet v4 — automated PAPER trading bot (SPY/QQQ proxies).
 
+v4.13 (2026-12-28): MIN STOP 0.08% -> 0.12%. Replay of the v4.1 playbook on
+ES/NQ futures, out of sample (after the 2026-09-19 selection date): losers'
+median stop was 0.06% of price, winners' 0.12%. Threshold scan 0 -> 0.25%
+improves monotonically; at 0.12% the honest period goes from 95 trades
+-22.5R to 22 trades +14.2R (55% wins, 6 of 7 months positive, spread over
+pre-market, late-morning and QQQ midday). Caveats recorded: 22 trades and a
+7-value scan - same selection risk as v3/v4.1. Change is asymmetric: fewer
+trades either way (~1/week at Dec vol). Reversing tight-stop setups was
+tested and rejected (-47R OOS). Auto-bench (v4.10) stays on top.
+
 v4.12.2 (2026-12-28): OVERNIGHT BASE $100,000 -> $500,000 (Josh's call).
 Exposure rule unchanged: notional = base x min(1.5, 0.15 / rv20), so at
 today's 20% realized vol that is ~0.75x = ~$375,000 of VOO, never more
@@ -307,8 +317,9 @@ MAX_POSITION_VALUE = 2_000_000.0  # sanity cap on notional per trade
 # +39.6 at 0.03%, better on both halves of a Jun-Aug / Sep-Oct split. Trades
 # in the 0.03-0.05% band hit the $2M notional cap and risk ~$600-1,000
 # instead of a full $1,000 - accepted; R stays honest, dollars run a bit light.
-MIN_STOP_FRAC = 0.0008            # v4.9: skip setups with stops tighter than
-                                  # 0.08% of price (inside spread noise)
+MIN_STOP_FRAC = 0.0012            # v4.13: skip setups with stops tighter than
+                                  # 0.12% of price (inside spread noise); was
+                                  # 0.08% (v4.9), 0.03% (v4.3.1), 0.05% (v4.2)
 # v4.3: shade the entry limit 2 cents past the FVG edge. Fill study on 71
 # days of SPY/QQQ 5-min bars: fills 61%->66%, total R +22.6->+29.7, and the
 # improvement held on both halves of a Jun-Aug / Sep-Oct split. Fixes the
