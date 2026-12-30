@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-30 15:14",
+ "generated_utc": "2026-12-30 15:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 38898,
+   "bars": 38904,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-30 10:00"
+   "last_ny": "2026-12-30 10:30"
   },
   {
    "contract": "CL",
-   "bars": 38736,
+   "bars": 38742,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-30 10:00"
+   "last_ny": "2026-12-30 10:30"
   },
   {
    "contract": "ES",
-   "bars": 38619,
+   "bars": 38625,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-30 09:30"
+   "last_ny": "2026-12-30 10:00"
   }
  ],
  "overall": {
@@ -15113,12 +15113,12 @@
      "stop": 7472.25,
      "target": 7452.25,
      "risk_pts": 5.0,
-     "outcome": "time",
-     "exit": 7457.75,
-     "pts": 9.5,
-     "r": 1.9,
-     "r_net": 1.86,
-     "dollars": 465.0
+     "outcome": "target",
+     "exit": 7452.25,
+     "pts": 15.0,
+     "r": 3.0,
+     "r_net": 2.96,
+     "dollars": 740.0
     }
    ],
    "NQ": [
