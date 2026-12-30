@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-30 17:40 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 38922 bars, 2026-06-08 → 2026-12-30; CL: 38760 bars, 2026-06-09 → 2026-12-30; ES: 38649 bars, 2026-06-09 → 2026-12-30
+**Last updated:** 2026-12-30 18:16 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 38934 bars, 2026-06-08 → 2026-12-30; CL: 38772 bars, 2026-06-09 → 2026-12-30; ES: 38661 bars, 2026-06-09 → 2026-12-30
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -43,7 +43,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
 | OLD — base spec · all markets · all windows | 134 | 26.1% | -0.35 | -46.94 | 0.55 | -0.393 → -0.253 |
-| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 100 | 41.0% | -0.133 | -13.34 | 0.78 | 0.042 → -0.544 |
+| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 101 | 40.6% | -0.142 | -14.35 | 0.77 | 0.042 → -0.559 |
 
 ## System Lab — which variant is most profitable?
 
@@ -58,10 +58,10 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 | 5 | 2R · no time exit (hold 6.5h) | 134 | 21.6% | -0.403 | -53.99 | 0.51 | -0.449 (56) | -0.368 (66) | -0.384 (12) | -0.433 → -0.334 | — |
 | 6 | 1.5R target · stop@sweep | 134 | 27.6% | -0.416 | -55.8 | 0.45 | -0.412 (56) | -0.404 (66) | -0.509 (12) | -0.468 → -0.301 | — |
 | 7 | 3R target · stop@sweep | 134 | 20.9% | -0.432 | -57.95 | 0.47 | -0.448 (56) | -0.413 (66) | -0.467 (12) | -0.41 → -0.483 | — |
-| 8 | 3R target · stop@gap edge | 291 | 18.2% | -0.401 | -116.74 | 0.56 | -0.508 (108) | -0.387 (101) | -0.278 (82) | -0.379 → -0.451 | — |
-| 9 | 1.5R target · stop@gap edge | 291 | 26.1% | -0.468 | -136.22 | 0.44 | -0.568 (108) | -0.52 (101) | -0.272 (82) | -0.47 → -0.464 | — |
-| 10 | 2R target · stop@gap edge | 291 | 21.3% | -0.482 | -140.22 | 0.46 | -0.573 (108) | -0.461 (101) | -0.388 (82) | -0.502 → -0.436 | — |
-| 11 | 1R target · stop@gap edge | 291 | 27.8% | -0.564 | -164.22 | 0.31 | -0.675 (108) | -0.56 (101) | -0.424 (82) | -0.571 → -0.548 | — |
+| 8 | 3R target · stop@gap edge | 291 | 18.6% | -0.387 | -112.73 | 0.58 | -0.508 (108) | -0.347 (101) | -0.278 (82) | -0.379 → -0.406 | — |
+| 9 | 1.5R target · stop@gap edge | 291 | 26.5% | -0.459 | -133.65 | 0.45 | -0.568 (108) | -0.495 (101) | -0.272 (82) | -0.47 → -0.435 | — |
+| 10 | 2R target · stop@gap edge | 291 | 21.6% | -0.471 | -137.15 | 0.47 | -0.573 (108) | -0.431 (101) | -0.388 (82) | -0.502 → -0.402 | — |
+| 11 | 1R target · stop@gap edge | 291 | 28.2% | -0.557 | -162.15 | 0.32 | -0.675 (108) | -0.54 (101) | -0.424 (82) | -0.571 → -0.525 | — |
 
 ## Oil Lab — a Silver Bullet restructured for CL
 
@@ -86,7 +86,7 @@ Simulation of adaptive re-optimization with **zero hindsight**: every 14 days, t
 
 | Trades | Win % | Avg R | **Total R** | PF | At 2× costs | Specs churned |
 |---|---|---|---|---|---|---|
-| 50 | 28.0% | -0.234 | **-11.72** | 0.61 | -13.56 | 11 distinct specs |
+| 51 | 27.5% | -0.25 | **-12.74** | 0.59 | -14.59 | 11 distinct specs |
 
 **Reading:** negative or flat walk-forward means the re-optimization process itself has no demonstrated edge — each period's 'best' specs did not stay best. High spec churn reinforces it: a real edge picks the same specs repeatedly; noise picks new ones each time.
 
