@@ -36,3 +36,4 @@ date,proxy,window,qty,entry,exit,outcome,pts,dollars,exposure,note
 2026-12-28,VOO,Overnight close->open,200,677.62,676.26,overnight,-1.36,-272.4,,
 2026-12-29,VOO,Overnight close->open,,,,overnight-skip-closed,,,,last trade Nones ago
 2026-12-29,VOO,Overnight close->open,110,679.15,678.43,overnight,-0.72,-79.32,,
+2026-12-30,VOO,Overnight close->open,,,,overnight-skip-closed,,,,last trade Nones ago
