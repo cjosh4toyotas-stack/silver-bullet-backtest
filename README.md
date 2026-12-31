@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-31 10:13 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 39102 bars, 2026-06-08 → 2026-12-31; CL: 38940 bars, 2026-06-09 → 2026-12-31; ES: 38829 bars, 2026-06-09 → 2026-12-31
+**Last updated:** 2026-12-31 10:40 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 39114 bars, 2026-06-08 → 2026-12-31; CL: 38952 bars, 2026-06-09 → 2026-12-31; ES: 38841 bars, 2026-06-09 → 2026-12-31
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -52,7 +52,7 @@ Every mechanical variant of the strategy, run on all markets, ranked by total co
 | Rank | Variant | Trades | Win % | Avg R | Total R | PF | NQ avg R | ES avg R | CL avg R | IS → OOS | Robust |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 2R · breakeven stop after +1R | 135 | 21.5% | -0.233 | -31.5 | 0.61 | -0.239 (57) | -0.232 (66) | -0.217 (12) | -0.241 → -0.217 | — |
-| 2 | FADE the setup (take opposite side) | 135 | 28.9% | -0.304 | -41.02 | 0.59 | -0.214 (57) | -0.321 (66) | -0.634 (12) | -0.337 → -0.23 | — |
+| 2 | FADE the setup (take opposite side) | 135 | 28.1% | -0.319 | -43.07 | 0.57 | -0.25 (57) | -0.321 (66) | -0.634 (12) | -0.337 → -0.279 | — |
 | 3 | 2R target · stop@sweep (base) | 135 | 25.9% | -0.355 | -47.95 | 0.54 | -0.381 (57) | -0.328 (66) | -0.384 (12) | -0.392 → -0.273 | — |
 | 4 | 1R target · stop@sweep | 135 | 34.1% | -0.376 | -50.7 | 0.46 | -0.403 (57) | -0.305 (66) | -0.634 (12) | -0.394 → -0.334 | — |
 | 5 | 2R · no time exit (hold 6.5h) | 135 | 21.5% | -0.407 | -55.01 | 0.51 | -0.459 (57) | -0.368 (66) | -0.384 (12) | -0.433 → -0.35 | — |
