@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-31 19:11 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 39210 bars, 2026-06-08 → 2026-12-31; CL: 39048 bars, 2026-06-09 → 2026-12-31; ES: 38937 bars, 2026-06-09 → 2026-12-31
+**Last updated:** 2026-12-31 19:40 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 39222 bars, 2026-06-08 → 2026-12-31; CL: 39060 bars, 2026-06-09 → 2026-12-31; ES: 38949 bars, 2026-06-09 → 2026-12-31
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -86,7 +86,7 @@ Simulation of adaptive re-optimization with **zero hindsight**: every 14 days, t
 
 | Trades | Win % | Avg R | **Total R** | PF | At 2× costs | Specs churned |
 |---|---|---|---|---|---|---|
-| 53 | 26.4% | -0.28 | **-14.83** | 0.55 | -16.77 | 11 distinct specs |
+| 54 | 25.9% | -0.283 | **-15.28** | 0.54 | -17.24 | 11 distinct specs |
 
 **Reading:** negative or flat walk-forward means the re-optimization process itself has no demonstrated edge — each period's 'best' specs did not stay best. High spec churn reinforces it: a real edge picks the same specs repeatedly; noise picks new ones each time.
 

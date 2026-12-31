@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31 19:11",
+ "generated_utc": "2026-12-31 19:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 39210,
+   "bars": 39222,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-31 13:00"
+   "last_ny": "2026-12-31 14:00"
   },
   {
    "contract": "CL",
-   "bars": 39048,
+   "bars": 39060,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-31 13:00"
+   "last_ny": "2026-12-31 14:00"
   },
   {
    "contract": "ES",
-   "bars": 38937,
+   "bars": 38949,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-31 13:00"
+   "last_ny": "2026-12-31 14:00"
   }
  ],
  "overall": {
@@ -4892,8 +4892,8 @@
      "NQ\u00b7London 3-4am\u00b72R\u00b7BE",
      "NQ\u00b7Pre-settle 1:30-2:30p\u00b71R"
     ],
-    "n": 6,
-    "r": -6.16
+    "n": 7,
+    "r": -6.62
    }
   ],
   "curve": [
@@ -5108,16 +5108,20 @@
    {
     "day": "2026-12-31",
     "cum_r": -14.83
+   },
+   {
+    "day": "2026-12-31",
+    "cum_r": -15.28
    }
   ],
   "summary": {
-   "n": 53,
-   "win_rate": 26.4,
-   "avg_r": -0.28,
-   "total_r": -14.83,
-   "pf": 0.55
+   "n": 54,
+   "win_rate": 25.9,
+   "avg_r": -0.283,
+   "total_r": -15.28,
+   "pf": 0.54
   },
-  "total_r_double_costs": -16.77,
+  "total_r_double_costs": -17.24,
   "distinct_specs_picked": 11,
   "step_days": 14,
   "max_picks": 4
