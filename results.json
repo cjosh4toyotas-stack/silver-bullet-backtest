@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31 16:15",
+ "generated_utc": "2026-12-31 16:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -10,21 +10,21 @@
   },
   {
    "contract": "NQF-continuous",
-   "bars": 39174,
+   "bars": 39186,
    "first_ny": "2026-06-08 00:00",
-   "last_ny": "2026-12-31 10:00"
+   "last_ny": "2026-12-31 11:00"
   },
   {
    "contract": "CL",
-   "bars": 39012,
+   "bars": 39024,
    "first_ny": "2026-06-09 00:00",
-   "last_ny": "2026-12-31 10:00"
+   "last_ny": "2026-12-31 11:00"
   },
   {
    "contract": "ES",
-   "bars": 38901,
+   "bars": 38913,
    "first_ny": "2026-06-09 00:05",
-   "last_ny": "2026-12-31 10:00"
+   "last_ny": "2026-12-31 11:00"
   }
  ],
  "overall": {
@@ -4341,11 +4341,11 @@
    "label": "NEW v3 (sel. Sep 19) \u2014 NQ midday\u00b71R \u00b7 ES open+pre-settle\u00b71R & London\u00b72R \u00b7 CL not traded",
    "n": 102,
    "win_rate": 41.2,
-   "avg_r": -0.138,
-   "total_r": -14.1,
-   "pf": 0.77,
+   "avg_r": -0.131,
+   "total_r": -13.37,
+   "pf": 0.78,
    "is_avg_r": 0.027,
-   "oos_avg_r": -0.518,
+   "oos_avg_r": -0.494,
    "curve": [
     {
      "day": "2026-06-09",
@@ -4753,7 +4753,7 @@
     },
     {
      "day": "2026-12-31",
-     "cum_r": -14.1
+     "cum_r": -13.37
     }
    ]
   }
@@ -10804,17 +10804,17 @@
      "gap_far": 7362.25,
      "gap_near": 7354.0,
      "entry_time": "2026-12-31 09:55",
-     "exit_time": "2026-12-31 10:00",
+     "exit_time": "2026-12-31 10:20",
      "entry": 7354.0,
      "stop": 7368.0,
      "target": 7340.0,
      "risk_pts": 14.0,
-     "outcome": "time",
-     "exit": 7350.25,
-     "pts": 3.75,
-     "r": 0.27,
-     "r_net": 0.254,
-     "dollars": 177.5
+     "outcome": "target",
+     "exit": 7340.0,
+     "pts": 14.0,
+     "r": 1.0,
+     "r_net": 0.986,
+     "dollars": 690.0
     }
    ]
   },

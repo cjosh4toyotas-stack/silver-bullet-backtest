@@ -2,7 +2,7 @@
 
 Fully mechanical backtest of the ICT "Silver Bullet" setup on E-mini Nasdaq 100 (NQ) futures, 5-minute bars, updated automatically on a schedule (GitHub Actions pulling delayed Yahoo Finance data, plus optional IBKR pulls). Every run re-tests the entire accumulated history, so the trade sample below grows over time.
 
-**Last updated:** 2026-12-31 16:15 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 39174 bars, 2026-06-08 → 2026-12-31; CL: 39012 bars, 2026-06-09 → 2026-12-31; ES: 38901 bars, 2026-06-09 → 2026-12-31
+**Last updated:** 2026-12-31 16:40 UTC · **Rules:** v1.1 (2026-08-18) · **Data:** NQ202609: 3499 bars, 2026-07-29 → 2026-08-16; NQF-continuous: 39186 bars, 2026-06-08 → 2026-12-31; CL: 39024 bars, 2026-06-09 → 2026-12-31; ES: 38913 bars, 2026-06-09 → 2026-12-31
 
 > ⚠️ **Small-sample warning:** results below are not statistically meaningful until the sample reaches well over 100 trades across different market regimes. Treat everything here as an ongoing experiment, not evidence of an edge. Not financial advice.
 
@@ -43,7 +43,7 @@ Same mechanical rules run on other markets (continuous front-month, Yahoo data).
 | Spec | Trades | Win % | Avg R | Total R | PF | IS → OOS |
 |---|---|---|---|---|---|---|
 | OLD — base spec · all markets · all windows | 135 | 25.9% | -0.355 | -47.95 | 0.54 | -0.4 → -0.252 |
-| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 102 | 41.2% | -0.138 | -14.1 | 0.77 | 0.027 → -0.518 |
+| NEW v3 (sel. Sep 19) — NQ midday·1R · ES open+pre-settle·1R & London·2R · CL not traded | 102 | 41.2% | -0.131 | -13.37 | 0.78 | 0.027 → -0.494 |
 
 ## System Lab — which variant is most profitable?
 
