@@ -152,3 +152,4 @@ date,proxy,market,window,bias,qty,entry,stop,target,exit,outcome,pts,r,dollars
 2026-12-30,QQQ,NQ,Midday 12-1p,bull,,671.46,670.69,672.23,,skip-stop-too-tight,,,
 2026-12-30,SPY,ES,London 3-4a,bull,,736.54,736.26,737.38,,skip-stop-too-tight,,,
 2026-12-30,SPY,ES,Pre-market 8-9a,bear,,737.52,738.02,736.02,,skip-stop-too-tight,,,
+2026-12-31,SPY,ES,London 3-4a,bull,,727.52,727.14,728.66,,skip-stop-too-tight,,,
