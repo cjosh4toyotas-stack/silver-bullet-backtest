@@ -1,1 +1,1 @@
-{"utc":"2027-01-01T09:42:30Z","block":"london","connected":false,"outcome":"running","run_id":"53120845385","equity":1002076.82,"starts":"2027-01-01T09:42:30Z"}
+{"utc":"2027-01-01T09:43:21Z","block":"london","connected":true,"outcome":"success","run_id":"53120845385","equity":1002076.82,"halt":""}
