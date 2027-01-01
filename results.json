@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01 12:18",
+ "generated_utc": "2027-01-01 12:40",
  "rules_version": "1.1 (2026-08-18)",
  "coverage": [
   {
@@ -3561,10 +3561,10 @@
    "id": "t30-gap",
    "label": "3R target \u00b7 stop@gap edge",
    "n": 292,
-   "win_rate": 18.2,
-   "avg_r": -0.403,
-   "total_r": -117.77,
-   "pf": 0.56,
+   "win_rate": 18.5,
+   "avg_r": -0.39,
+   "total_r": -113.77,
+   "pf": 0.58,
    "per_market": {
     "NQ": {
      "n": 109,
@@ -3576,21 +3576,21 @@
     },
     "ES": {
      "n": 101,
-     "avg_r": -0.387
+     "avg_r": -0.347
     }
    },
    "is_avg_r": -0.383,
-   "oos_avg_r": -0.451,
+   "oos_avg_r": -0.406,
    "robust": false
   },
   {
    "id": "t15-gap",
    "label": "1.5R target \u00b7 stop@gap edge",
    "n": 292,
-   "win_rate": 26.0,
-   "avg_r": -0.47,
-   "total_r": -137.25,
-   "pf": 0.44,
+   "win_rate": 26.4,
+   "avg_r": -0.461,
+   "total_r": -134.68,
+   "pf": 0.45,
    "per_market": {
     "NQ": {
      "n": 109,
@@ -3602,21 +3602,21 @@
     },
     "ES": {
      "n": 101,
-     "avg_r": -0.52
+     "avg_r": -0.495
     }
    },
    "is_avg_r": -0.473,
-   "oos_avg_r": -0.464,
+   "oos_avg_r": -0.435,
    "robust": false
   },
   {
    "id": "t20-gap",
    "label": "2R target \u00b7 stop@gap edge",
    "n": 292,
-   "win_rate": 21.2,
-   "avg_r": -0.484,
-   "total_r": -141.25,
-   "pf": 0.46,
+   "win_rate": 21.6,
+   "avg_r": -0.473,
+   "total_r": -138.18,
+   "pf": 0.47,
    "per_market": {
     "NQ": {
      "n": 109,
@@ -3628,20 +3628,20 @@
     },
     "ES": {
      "n": 101,
-     "avg_r": -0.461
+     "avg_r": -0.431
     }
    },
    "is_avg_r": -0.505,
-   "oos_avg_r": -0.436,
+   "oos_avg_r": -0.401,
    "robust": false
   },
   {
    "id": "t10-gap",
    "label": "1R target \u00b7 stop@gap edge",
    "n": 292,
-   "win_rate": 27.7,
-   "avg_r": -0.566,
-   "total_r": -165.25,
+   "win_rate": 28.1,
+   "avg_r": -0.559,
+   "total_r": -163.18,
    "pf": 0.31,
    "per_market": {
     "NQ": {
@@ -3654,11 +3654,11 @@
     },
     "ES": {
      "n": 101,
-     "avg_r": -0.56
+     "avg_r": -0.54
     }
    },
    "is_avg_r": -0.574,
-   "oos_avg_r": -0.548,
+   "oos_avg_r": -0.525,
    "robust": false
   }
  ],
@@ -13994,11 +13994,11 @@
      "target": 7747.0,
      "risk_pts": 17.5,
      "outcome": "time",
-     "exit": 7718.5,
-     "pts": 15.25,
-     "r": 0.87,
-     "r_net": 0.86,
-     "dollars": 752.5
+     "exit": 7718.0,
+     "pts": 14.75,
+     "r": 0.84,
+     "r_net": 0.831,
+     "dollars": 727.5
     },
     {
      "market": "ES",
@@ -15282,19 +15282,19 @@
      "sweep_px": 7346.25,
      "fvg_time": "2026-12-31 08:15",
      "gap_far": 7351.0,
-     "gap_near": 7353.0,
+     "gap_near": 7352.75,
      "entry_time": "2026-12-31 08:20",
      "exit_time": "2026-12-31 09:30",
-     "entry": 7353.0,
+     "entry": 7352.75,
      "stop": 7346.0,
-     "target": 7374.0,
-     "risk_pts": 7.0,
+     "target": 7373.0,
+     "risk_pts": 6.75,
      "outcome": "target",
-     "exit": 7374.0,
-     "pts": 21.0,
+     "exit": 7373.0,
+     "pts": 20.25,
      "r": 3.0,
-     "r_net": 2.971,
-     "dollars": 1040.0
+     "r_net": 2.97,
+     "dollars": 1002.5
     },
     {
      "market": "ES",
